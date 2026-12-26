@@ -260,4 +260,20 @@
     <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/content-freshness-maintenance.html"/>
   </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/audit.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/audit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/audit.html"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/audit.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/audit.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/audit.html"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
