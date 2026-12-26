@@ -26,3 +26,7 @@ https://zeusyxa-tech.github.io/geo-viet/en/checklist.html
 https://zeusyxa-tech.github.io/geo-viet/en/seo-vs-geo-vs-aeo.html
 https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html
 https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html
+https://zeusyxa-tech.github.io/geo-viet/en/llms-txt.html
+https://zeusyxa-tech.github.io/geo-viet/en/robots-for-ai-crawlers.html
+https://zeusyxa-tech.github.io/geo-viet/en/perplexity-citations.html
+https://zeusyxa-tech.github.io/geo-viet/en/measure-ai-visibility.html
