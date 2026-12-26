@@ -1,0 +1,38 @@
+name: GEO Viet API checks
+
+on:
+  push:
+    branches:
+      - phase-2/cloudflare-worker-foundation
+    paths:
+      - "cloudflare/geo-api/**"
+      - ".github/workflows/geo-api-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "cloudflare/geo-api/**"
+      - ".github/workflows/geo-api-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-worker:
+    name: Test Cloudflare Worker
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare/geo-api
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Worker unit tests
+        run: npm test
+      - name: Check Worker JavaScript syntax
+        run: node --check src/index.js
