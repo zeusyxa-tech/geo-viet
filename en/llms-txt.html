@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is llms.txt Necessary for Your Website? | GEO Việt Nam</title>
+<meta name="description" content="What llms.txt is, what it does not do, and when a simple machine-readable site guide may be useful.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/llms-txt.html">
+<link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/llms-txt.html">
+<link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/llms-txt-co-can-khong.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is llms.txt Necessary for Your Website?">
+<meta property="og:description" content="What llms.txt is, what it does not do, and when a simple machine-readable site guide may be useful.">
+<meta property="og:url" content="https://zeusyxa-tech.github.io/geo-viet/en/llms-txt.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is llms.txt Necessary for Your Website?","description":"What llms.txt is, what it does not do, and when a simple machine-readable site guide may be useful.","inLanguage":"en","author":{"@type":"Organization","name":"GEO Việt Nam"},"publisher":{"@type":"Organization","name":"GEO Việt Nam"},"mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/en/llms-txt.html"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="./">GEO Việt Nam</a><nav><a href="./">English home</a><a href="geo-basics.html">GEO basics</a><a href="../llms-txt-co-can-khong.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="tool.html">Audit tool</a></nav></div></header>
+<main class="section"><article class="wrap narrow">
+<p class="eyebrow">Technical explainer</p><h1>Is llms.txt necessary for your website?</h1>
+<p class="lead"><strong>Short answer: no, llms.txt is not required for Google Search or Google's generative AI features.</strong> Google says its Search systems do not use llms.txt as a special visibility signal. You may still publish one as optional documentation for other tools or workflows that choose to read it, but do not treat it as a ranking lever.</p>
+<h2>What is llms.txt?</h2><p><code>llms.txt</code> is a proposed plain-text convention for describing a website and pointing readers or AI-oriented tools toward selected pages or documentation. It is commonly placed at the root of a website. Adoption and behavior vary across tools; publishing the file does not force any system to fetch or follow it.</p>
+<h2>What does Google say?</h2><p>Google's current guidance says website owners do not need special AI text files, machine-readable files, or Markdown files to appear in Google Search, including its generative AI features. Google says Search ignores llms.txt for visibility and rankings. If you maintain the file for another service, that is a separate use case.</p>
+<p>Official reference: <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google Search Central — Optimizing for generative AI features</a>.</p>
+<h2>What llms.txt does not do</h2><ul class="bullet-list"><li>It does not replace <code>robots.txt</code> or control crawler permissions.</li><li>It does not guarantee that an AI system will crawl, index, mention, or cite a page.</li><li>It does not fix thin content, broken links, poor page performance, or inaccessible HTML.</li><li>It is not a substitute for a sitemap, canonical URLs, or useful internal navigation.</li><li>It does not create a Google ranking boost.</li></ul>
+<h2>When might it be worth publishing?</h2><ul class="bullet-list"><li>You maintain a large documentation library or knowledge base.</li><li>You want to offer a concise directory of important public resources.</li><li>A specific tool, agent, or integration in your workflow documents that it reads the file.</li><li>You can keep it accurate without distracting from higher-priority site work.</li></ul>
+<h2>When should you skip it?</h2><p>If the site has only a few pages, unresolved crawl problems, missing canonical URLs, or weak content, spend time on those fundamentals first. A short text file cannot compensate for a site that does not answer users' questions well.</p>
+<h2>llms.txt vs robots.txt vs sitemap.xml</h2><div class="table-wrap"><table><thead><tr><th>File</th><th>Primary role</th><th>What it does not do</th></tr></thead><tbody><tr><td><code>robots.txt</code></td><td>Provides crawler access instructions for URL paths.</td><td>It is not access security and does not reliably remove a URL from an index.</td></tr><tr><td><code>sitemap.xml</code></td><td>Lists canonical URLs that a site owner wants search engines to discover.</td><td>It does not guarantee crawling or indexing.</td></tr><tr><td><code>llms.txt</code></td><td>Optional human- and tool-readable guide to selected site resources.</td><td>It does not enforce crawl rules or guarantee AI visibility.</td></tr></tbody></table></div>
+<h2>A simple example</h2><div class="code-block"><pre><code># Example Website
+
+> A short description of the website and its audience.
+
+## Core guides
+- /guides/getting-started.html: Introduction and setup.
+- /docs/api.html: API reference.
+- /glossary.html: Definitions of key terms.</code></pre></div><p>Keep links accurate, descriptions neutral, and the list short enough to be useful. Do not include private URLs or information that should not be public.</p>
+<h2>FAQ</h2><div class="faq"><details open><summary>Is llms.txt mandatory for Google?</summary><p>No. Google's published guidance says it is not needed for Search or generative AI visibility.</p></details><details><summary>Can I still publish it?</summary><p>Yes. You can maintain it as optional documentation for services or workflows that choose to use it.</p></details><details><summary>Does it replace robots.txt?</summary><p>No. robots.txt provides crawler access instructions; llms.txt is only an optional descriptive file.</p></details></div>
+<div class="cta-row"><a class="btn btn-primary" href="tool.html">Try the GEO audit tool</a><a class="btn btn-secondary" href="./">English home</a></div>
+<h2>Related reading</h2><div class="article-grid compact">
+<a class="article-card" href="geo-basics.html"><span class="kicker">Fundamentals</span><h3>What is GEO?</h3><p>Learn the foundations of generative engine optimization.</p></a>
+<a class="article-card" href="checklist.html"><span class="kicker">Action plan</span><h3>30-day GEO checklist</h3><p>A practical roadmap for a new website.</p></a>
+<a class="article-card" href="measure-ai-visibility.html"><span class="kicker">Measurement</span><h3>Measure AI visibility</h3><p>Combine Search Console, referrals, and citation observations.</p></a>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Independent educational resources about SEO, GEO, and AI search visibility.</p></div><div><a href="./">English home</a><a href="../index.html" hreflang="vi">Vietnamese site</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body></html>
