@@ -130,3 +130,21 @@ Sau này nếu bạn mua domain:
 - Dùng internal links dày giữa các trang cùng cụm chủ đề
 - Giữ mỗi bài tập trung vào 1 intent chính
 - Đừng spam bài AI mỏng
+
+## Automated quality checks
+
+GitHub Actions runs `scripts/validate-site.mjs` on pushes to `main` and `phase-1/global-foundation`, and on pull requests targeting `main`.
+
+The validator checks:
+- JSON syntax in every `application/ld+json` block.
+- Local same-site links and referenced resources under the GitHub Pages project path.
+- Presence of core site assets (`favicon.svg`, `logo.svg`, `og-image.png`, `sitemap.xml`, `robots.txt`, and `llms.txt`).
+- Basic metadata presence (language, canonical URL, and title), reported as warnings.
+
+Run it locally with Node.js 22 or later:
+
+```bash
+node scripts/validate-site.mjs
+```
+
+This is a static repository check. It does not fetch external URLs, validate rendered pages after GitHub Pages deployment, or guarantee search-engine indexing.
