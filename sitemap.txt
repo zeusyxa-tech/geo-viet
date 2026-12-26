@@ -22,3 +22,7 @@ https://zeusyxa-tech.github.io/geo-viet/llms-txt-best-practice-2026.html
 https://zeusyxa-tech.github.io/geo-viet/en/
 https://zeusyxa-tech.github.io/geo-viet/en/geo-basics.html
 https://zeusyxa-tech.github.io/geo-viet/en/tool.html
+https://zeusyxa-tech.github.io/geo-viet/en/checklist.html
+https://zeusyxa-tech.github.io/geo-viet/en/seo-vs-geo-vs-aeo.html
+https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html
+https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html
