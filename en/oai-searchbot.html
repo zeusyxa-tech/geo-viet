@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is OAI-SearchBot? OpenAI Search Crawler Explained | GEO Việt Nam</title>
+  <meta name="description" content="Understand OAI-SearchBot, how it differs from GPTBot, and what website owners should check before changing crawler access rules.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html">
+  <link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html">
+  <link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/oai-searchbot-la-gi.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What Is OAI-SearchBot? OpenAI Search Crawler Explained">
+  <meta property="og:description" content="Understand OAI-SearchBot, how it differs from GPTBot, and what website owners should check before changing crawler access rules.">
+  <meta property="og:url" content="https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is OAI-SearchBot? OpenAI Search Crawler Explained","description":"Understand OAI-SearchBot, how it differs from GPTBot, and what website owners should check before changing crawler access rules.","inLanguage":"en","author":{"@type":"Organization","name":"GEO Việt Nam"},"publisher":{"@type":"Organization","name":"GEO Việt Nam"},"mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/en/oai-searchbot.html"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="./">GEO Việt Nam</a>
+  <nav><a href="./">English home</a><a href="geo-basics.html">GEO basics</a><a href="../oai-searchbot-la-gi.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="tool.html">Audit tool</a></nav>
+</div></header>
+<main class="section"><article class="wrap narrow">
+<p class="eyebrow">Crawler guide</p><h1>What is OAI-SearchBot?</h1>
+<p class="lead"><strong>OAI-SearchBot</strong> is an OpenAI crawler associated with discovering public web content for ChatGPT search experiences. Website owners who want their pages to be considered for search visibility should review the current OpenAI crawler documentation and make sure their hosting or security configuration does not unintentionally block it. Access does not guarantee that a page will be shown or cited.</p>
+<h2>What does OAI-SearchBot do?</h2><p>OpenAI documents separate crawlers for different purposes. OAI-SearchBot is associated with search, while GPTBot is associated with collecting content that may be used to improve generative AI models. These are distinct controls, so a publisher can make an independent decision about each crawler.</p>
+<h2>OAI-SearchBot vs GPTBot</h2><div class="two-col"><div class="card"><h3>OAI-SearchBot</h3><ul class="bullet-list"><li>Associated with search discovery.</li><li>Relevant to whether public pages may be considered for ChatGPT search experiences.</li><li>Review its access if search visibility is a goal.</li></ul></div><div class="card"><h3>GPTBot</h3><ul class="bullet-list"><li>Associated with collecting content that may be used to train or improve generative AI models.</li><li>Separate from search crawling.</li><li>Set access according to your content and licensing preferences.</li></ul></div></div>
+<div class="note">Important: allowing a search crawler does not mean you have allowed every other crawler. Review each user-agent rule and the provider's current documentation.</div>
+<h2>What should a website owner check?</h2><ol><li>Make sure the relevant pages are public and do not require authentication.</li><li>Review <code>robots.txt</code> for explicit rules affecting OAI-SearchBot.</li><li>Check firewall, CDN, rate-limit, and bot-protection settings as well as robots.txt.</li><li>Make sure important content is present in accessible HTML and not hidden behind an interaction.</li><li>Maintain descriptive page titles, internal links, and a current sitemap.</li><li>Use original information and cite sources for claims that need evidence.</li></ol>
+<h2>Example robots.txt rule</h2><div class="code-block"><pre><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.xml</code></pre></div><p>This is an illustrative policy: it allows the search crawler while disallowing GPTBot. Only use it if that matches your publishing preferences. Review the complete file for conflicting rules and verify the result after deployment.</p>
+<h2>Common reasons a crawler may not access a page</h2><ul class="bullet-list"><li>A robots.txt rule blocks the crawler or a required path.</li><li>A CDN or web application firewall returns an access-denied response.</li><li>The page requires login, a challenge, or client-side interaction.</li><li>Server errors, redirect loops, or rate limits prevent successful retrieval.</li><li>The page is accessible but provides little original or relevant information.</li></ul>
+<h2>Official references</h2><ul class="bullet-list"><li><a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI — Overview of OpenAI Crawlers</a></li><li><a href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq" target="_blank" rel="noopener">OpenAI — Publishers and Developers FAQ</a></li></ul>
+<h2>FAQ</h2><div class="faq"><details open><summary>Does allowing OAI-SearchBot guarantee a ChatGPT citation?</summary><p>No. It only addresses crawler access. Selection and citation depend on many factors, and no crawler setting guarantees inclusion.</p></details><details><summary>Do I have to allow GPTBot to be considered for search?</summary><p>OAI-SearchBot and GPTBot are separate crawlers with different purposes. Review OpenAI's current documentation and make an independent choice for each.</p></details><details><summary>Is robots.txt the only thing that controls access?</summary><p>No. Hosting, firewalls, CDNs, authentication, rate limits, and server responses can also affect crawler access.</p></details></div>
+<div class="cta-row"><a class="btn btn-primary" href="tool.html">Try the GEO audit tool</a><a class="btn btn-secondary" href="./">English home</a></div>
+<h2>Related reading</h2>
+<div class="article-grid compact">
+<a class="article-card" href="geo-basics.html"><span class="kicker">Fundamentals</span><h3>What is GEO?</h3><p>Understand the foundations of generative engine optimization.</p></a>
+<a class="article-card" href="checklist.html"><span class="kicker">Action plan</span><h3>30-day GEO checklist</h3><p>A practical sequence for a new website.</p></a>
+<a class="article-card" href="oai-searchbot.html"><span class="kicker">Technical guide</span><h3>OAI-SearchBot</h3><p>Understand crawler access and search visibility.</p></a>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Independent educational resources about SEO, GEO, and AI search visibility.</p></div><div><a href="./">English home</a><a href="../index.html" hreflang="vi">Vietnamese site</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body></html>
