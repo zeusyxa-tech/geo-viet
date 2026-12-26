@@ -131,6 +131,22 @@ Sau này nếu bạn mua domain:
 - Giữ mỗi bài tập trung vào 1 intent chính
 - Đừng spam bài AI mỏng
 
+## Automatic search-engine discovery
+
+When an HTML page is added or updated on the production `main` branch, the
+`Notify IndexNow` workflow submits that changed page URL to the IndexNow
+protocol. The workflow does not run for pull requests or feature-branch pushes.
+It skips deleted files and reports the endpoint's HTTP response in GitHub Actions.
+
+This is a notification mechanism for participating search engines, not a
+guarantee of crawling, indexing, ranking, or traffic. Google does not use
+IndexNow as its URL-submission mechanism; submit the XML sitemap in Google
+Search Console and monitor indexing there. Bing Webmaster Tools can also be
+used to inspect crawl and indexing status.
+
+Workflow: `.github/workflows/indexnow-submit.yml`
+Script: `scripts/submit-indexnow.mjs`
+
 ## Automated quality checks
 
 GitHub Actions runs `scripts/validate-site.mjs` on pushes to `main` and `phase-1/global-foundation`, and on pull requests targeting `main`.
