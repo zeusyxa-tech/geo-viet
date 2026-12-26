@@ -3,9 +3,8 @@ main = "src/index.js"
 compatibility_date = "2026-12-27"
 workers_dev = true
 
-# Replace the placeholder after creating the D1 database in your Cloudflare account.
 [[d1_databases]]
 binding = "DB"
 database_name = "geo-viet-analytics"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "e84f3438-397e-4d8a-9eb8-a10011a9869e"
 migrations_dir = "migrations"
