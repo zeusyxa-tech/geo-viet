@@ -3,7 +3,7 @@
 > File phụ trợ cho agent/LLM. Không bắt buộc cho Google Search.
 
 ## Site root
-- https://quanta-tect.github.io/geo-viet/
+- https://zeusyxa-tech.github.io/geo-viet/
 
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
