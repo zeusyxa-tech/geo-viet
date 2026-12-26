@@ -19,5 +19,5 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://quanta-tect.github.io/geo-viet/sitemap.xml
-Sitemap: https://quanta-tect.github.io/geo-viet/sitemap.txt
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.xml
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.txt
