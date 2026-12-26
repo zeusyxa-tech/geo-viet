@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free GEO On-Page HTML Audit Tool | GEO Việt Nam</title>
+<meta name="description" content="Run a quick on-page HTML review for GEO and SEO: titles, descriptions, canonical URLs, headings, JSON-LD, image alt text, links, and robots directives.">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/audit.html">
+<link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/audit.html">
+<link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/audit.html">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.audit-intro{max-width:850px}.audit-source{min-height:280px;font-family:ui-monospace,monospace;font-size:13px}.audit-score{font-size:42px;font-weight:800;color:#9fd2ff}.audit-item{padding:16px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:rgba(255,255,255,.025)}.audit-item h3{font-size:18px}.audit-status{display:inline-block;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}.audit-status.pass{background:rgba(61,217,164,.12);color:#8ef0ca}.audit-status.review{background:rgba(255,190,90,.12);color:#ffd18a}.audit-results{margin-top:20px}.disclaimer{font-size:14px}
+</style>
+</head><body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="./">GEO Việt Nam</a><nav><a href="./">English home</a><a href="tool.html">Prompt tool</a><a href="../audit.html" hreflang="vi">Tiếng Việt</a></nav></div></header>
+<main class="section"><div class="wrap audit-intro">
+<p class="eyebrow">GEO Audit Tool 2.0 · MVP</p><h1>Check your page HTML for GEO and SEO</h1>
+<p class="lead">Paste a page's HTML source or upload an .html file. The tool checks basic on-page signals locally in your browser.</p>
+<div class="form-card"><form id="sourceForm">
+<label>Upload HTML file (optional)<input id="htmlFile" type="file" accept=".html,.htm,text/html"></label>
+<label>HTML source<textarea id="htmlSource" class="audit-source" rows="14" placeholder="Open the page → View Page Source → copy the HTML and paste it here..."></textarea></label>
+<button class="btn btn-primary" type="submit">Run audit</button>
+</form></div>
+<section class="audit-results" aria-live="polite"><div class="output-card"><div class="output-head"><h2>Audit results</h2><div id="auditScore" class="audit-score">—/100</div></div><p id="auditSummary">No input yet. Provide HTML source to begin.</p><div id="auditResults"></div></div></section>
+<section class="section-inner"><h2>What does it check?</h2><ul class="bullet-list"><li>Title, meta description, and canonical URL.</li><li>H1 count, heading structure, and document language.</li><li>Viewport, JSON-LD, and image alt text.</li><li>Internal links, empty descriptive links, and noindex directives.</li></ul>
+<p class="tip disclaimer"><strong>Important:</strong> This tool only analyzes the HTML you provide. It does not fetch URLs, crawl an entire site, verify HTTP status, live robots.txt, sitemaps, page speed, backlinks, analytics, or AI citations. The score is a preliminary technical checklist—not a Google or AI ranking score.</p>
+<div class="cta-row"><a class="btn btn-secondary" href="tool.html">Use the AI audit prompt</a><a class="btn btn-secondary" href="checklist.html">30-day GEO checklist</a></div>
+</section></div></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Practical SEO and GEO tools.</p></div><div><a href="./">English home</a><a href="../privacy.html">Privacy</a></div></div></footer>
+<script src="../audit.js"></script></body></html>
