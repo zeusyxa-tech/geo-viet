@@ -3,7 +3,36 @@
 > File phụ trợ cho agent/LLM. Không bắt buộc cho Google Search.
 
 ## Site root
-- https://quanta-tect.github.io/geo-viet/
+- https://zeusyxa-tech.github.io/geo-viet/
+
+## English pages
+- /en/: English landing page for GEO and AI search visibility.
+- /en/geo-basics.html: English introduction to Generative Engine Optimization.
+- /en/tool.html: English GEO website audit prompt generator.
+- /en/audit.html: Browser-based on-page HTML audit for GEO and SEO.
+
+## English pages
+- /en/: English landing page for GEO and AI search visibility.
+- /en/geo-basics.html: English introduction to Generative Engine Optimization.
+- /en/tool.html: English GEO website audit prompt generator.
+- /en/checklist.html: 30-day GEO implementation checklist for a new website.
+- /en/seo-vs-geo-vs-aeo.html: Comparison of SEO, GEO, and AEO.
+- /en/oai-searchbot.html: Explanation of OAI-SearchBot and GPTBot.
+- /en/get-into-chatgpt-search.html: Website readiness guide for ChatGPT Search.
+- /en/llms-txt.html: Practical guidance on the llms.txt proposal.
+- /en/robots-for-ai-crawlers.html: robots.txt guidance for search and AI crawlers.
+- /en/perplexity-citations.html: How citations work in Perplexity and how to monitor them.
+- /en/measure-ai-visibility.html: A measurement framework for AI search visibility.
+- /en/google-ai-mode.html: Google AI Mode explained for website owners.
+- /en/google-ai-overviews.html: Google AI Overviews and content guidance.
+- /en/ga4-for-geo-sites.html: GA4 setup for a GEO website.
+- /en/ga4-ai-referral-report.html: Reporting AI referral traffic in GA4.
+
+## Additional English technical and content guides
+- /en/indexnow-for-bing.html: Using IndexNow to notify participating search engines about URL changes.
+- /en/search-console-crawlability.html: Checking Google crawling and indexing with Search Console.
+- /en/geo-content-clusters.html: Building pillar pages and supporting GEO content clusters.
+- /en/content-freshness-maintenance.html: Updating existing content for accuracy and relevance.
 
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
@@ -17,6 +46,7 @@
 - /llms-txt-co-can-khong.html: Phân tích thực tế về llms.txt.
 - /checklist.html: Checklist GEO 30 ngày cho site mới.
 - /tool.html: Tool tạo prompt audit GEO miễn phí.
+- /audit.html: Công cụ kiểm tra HTML on-page cho GEO và SEO, chạy cục bộ trong trình duyệt.
 - /google-ai-overviews-la-gi.html: Google AI Overviews là gì, khác AI Mode, sai lầm tối ưu và checklist bắt đầu.
 - /perplexity-citation-la-gi.html: Perplexity citation là gì, cách tăng cơ hội được cite, sai lầm phổ biến.
 - /cach-do-ai-visibility.html: Cách đo AI visibility bằng Search Console, referral traffic và citation thủ công.

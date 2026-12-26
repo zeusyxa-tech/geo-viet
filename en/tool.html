@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free GEO Website Audit Prompt Generator | GEO Việt Nam</title>
+  <meta name="description" content="Create a practical GEO audit prompt for your website. Review crawlability, content clarity, structured data, topical coverage, and measurement.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/tool.html">
+  <link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/tool.html">
+  <link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/tool.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free GEO Website Audit Prompt Generator">
+  <meta property="og:description" content="Generate a structured prompt to review your website's GEO foundations.">
+  <meta property="og:url" content="https://zeusyxa-tech.github.io/geo-viet/en/tool.html">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:image" content="https://zeusyxa-tech.github.io/geo-viet/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav">
+    <a class="brand" href="./"><img src="../logo.svg" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px">GEO Việt Nam</a>
+    <nav><a href="./">English home</a><a href="geo-basics.html">GEO basics</a><a href="../tool.html" lang="vi" hreflang="vi">Tiếng Việt</a></nav>
+  </div></header>
+  <main class="section"><div class="wrap narrow">
+    <p class="eyebrow">Free practical utility</p>
+    <h1>GEO website audit prompt generator</h1>
+    <p class="lead">Enter a few details to create a structured prompt you can use with an AI assistant. The generated prompt is a starting point—not an automated technical audit or a guarantee of search performance.</p>
+    <div class="tool-grid">
+      <form id="auditForm" class="form-card">
+        <label>Website URL<input id="site" type="url" placeholder="https://example.com"></label>
+        <label>Main topic or niche<input id="topic" type="text" placeholder="e.g. personal finance, SaaS, education"></label>
+        <label>Target audience<input id="audience" type="text" placeholder="e.g. small business owners"></label>
+        <label>Competitors (optional)<input id="competitors" type="text" placeholder="competitor1.com, competitor2.com"></label>
+        <label>Primary goal<select id="goal"><option>Improve visibility in AI-powered search</option><option>Improve organic search and GEO together</option><option>Plan a useful content hub</option><option>Review technical accessibility</option></select></label>
+        <button class="btn btn-primary btn-full" type="submit">Generate audit prompt</button>
+      </form>
+      <div class="output-card">
+        <div class="output-head"><h2>Your prompt</h2><button class="btn btn-secondary" id="copy" type="button">Copy</button></div>
+        <textarea id="output" rows="20" placeholder="Your audit prompt will appear here." readonly></textarea>
+        <p class="tip" id="status">Review the output and adapt it to your website before using it.</p><p>Need a direct HTML review? <a href="audit.html">Try the on-page GEO Audit Tool 2.0</a>.</p>
+      </div>
+    </div>
+  </div></main>
+  <footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Practical resources about GEO and AI search visibility.</p></div><div><a href="./">English home</a><a href="../tool.html" hreflang="vi">Vietnamese tool</a></div></div></footer>
+<script>
+(function(){
+ const form=document.getElementById('auditForm'),out=document.getElementById('output'),copy=document.getElementById('copy'),status=document.getElementById('status');
+ function build(){
+  const v=id=>document.getElementById(id).value.trim()||'(not provided)';
+  return 'Act as a careful technical SEO and Generative Engine Optimization (GEO) reviewer.\n\nWebsite: '+v('site')+'\nTopic: '+v('topic')+'\nAudience: '+v('audience')+'\nCompetitors: '+v('competitors')+'\nPrimary goal: '+document.getElementById('goal').value+'\n\nReview the site using only evidence you can verify. Do not claim to have crawled pages or checked analytics unless you actually have access.\n\nPlease: \n1. Identify the most important crawlability and indexability checks.\n2. Review page titles, headings, answer clarity, evidence, freshness, and internal links.\n3. Assess structured data for accuracy and relevance; do not recommend misleading markup.\n4. Identify content gaps and suggest 5 useful, audience-specific pages.\n5. Separate confirmed findings from assumptions and explain how to verify each issue.\n6. Prioritize actions by impact, effort, and confidence.\n7. Propose a realistic 30-day improvement plan.\n8. Explain how to measure organic traffic, AI referral traffic, and observed citations separately.\n\nAvoid guarantees of rankings, AI mentions, or citations. Be specific and cite sources for technical claims.';
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();out.value=build();status.textContent='Prompt generated. You can copy and adapt it.';});
+ copy.addEventListener('click',async()=>{if(!out.value)out.value=build();try{await navigator.clipboard.writeText(out.value);status.textContent='Copied to clipboard.';}catch(e){out.focus();out.select();status.textContent='Select the text and copy it manually.';}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO Audit — Kiểm tra HTML on-page miễn phí | GEO Việt Nam</title>
+<meta name="description" content="Kiểm tra nhanh HTML on-page cho GEO và SEO: title, meta description, canonical, heading, JSON-LD, alt ảnh, liên kết nội bộ và robots meta.">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/audit.html">
+<link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/audit.html">
+<link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/audit.html">
+<link rel="stylesheet" href="styles.css">
+<style>
+.audit-intro{max-width:850px}.audit-source{min-height:280px;font-family:ui-monospace,monospace;font-size:13px}.audit-score{font-size:42px;font-weight:800;color:#9fd2ff}.audit-item{padding:16px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:rgba(255,255,255,.025)}.audit-item h3{font-size:18px}.audit-status{display:inline-block;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}.audit-status.pass{background:rgba(61,217,164,.12);color:#8ef0ca}.audit-status.review{background:rgba(255,190,90,.12);color:#ffd18a}.audit-results{margin-top:20px}.disclaimer{font-size:14px}
+</style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:image" content="https://zeusyxa-tech.github.io/geo-viet/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px">GEO Việt Nam</a><nav><a href="index.html">Trang chủ</a><a href="tool.html">Prompt audit</a><a href="en/audit.html" hreflang="en">English</a></nav></div></header>
+<main class="section"><div class="wrap audit-intro">
+<p class="eyebrow">GEO Audit Tool 2.0 · MVP</p><h1>Kiểm tra nhanh HTML cho GEO & SEO</h1>
+<p class="lead">Dán mã nguồn HTML của một trang hoặc tải file .html lên. Công cụ sẽ kiểm tra các tín hiệu on-page cơ bản ngay trong trình duyệt.</p>
+<div class="form-card">
+<form id="sourceForm">
+<label>Tải file HTML (tùy chọn)<input id="htmlFile" type="file" accept=".html,.htm,text/html"></label>
+<label>Mã nguồn HTML<textarea id="htmlSource" class="audit-source" rows="14" placeholder="Mở trang cần kiểm tra → View Page Source → sao chép HTML và dán vào đây..."></textarea></label>
+<button class="btn btn-primary" type="submit">Chạy audit</button>
+</form>
+</div>
+<section class="audit-results" aria-live="polite">
+<div class="output-card"><div class="output-head"><h2>Kết quả kiểm tra</h2><div id="auditScore" class="audit-score">—/100</div></div><p id="auditSummary">Chưa có dữ liệu. Hãy cung cấp mã HTML để bắt đầu.</p><div id="auditResults"></div></div>
+</section>
+<section class="section-inner"><h2>Công cụ kiểm tra những gì?</h2><ul class="bullet-list"><li>Title, meta description và canonical URL.</li><li>Số lượng H1, cấu trúc heading và thuộc tính ngôn ngữ.</li><li>Viewport, JSON-LD, alt text của hình ảnh.</li><li>Liên kết nội bộ, liên kết thiếu nội dung mô tả và chỉ thị noindex.</li></ul>
+<p class="tip disclaimer"><strong>Lưu ý:</strong> Công cụ chỉ phân tích HTML bạn cung cấp. Nó không truy cập URL, không crawl toàn site, không xác minh HTTP status, robots.txt thực tế, sitemap, tốc độ tải, backlink, analytics hay citation trên AI. Điểm số là checklist kỹ thuật sơ bộ, không phải điểm xếp hạng của Google hoặc AI.</p>
+<div class="cta-row"><a class="btn btn-secondary" href="tool.html">Dùng prompt audit AI</a><a class="btn btn-secondary" href="checklist.html">Checklist GEO 30 ngày</a></div>
+</section></div></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Công cụ thực hành SEO và GEO.</p></div><div><a href="index.html">Trang chủ</a><a href="privacy.html">Privacy</a></div></div></footer>
+<script src="audit.js"></script></body></html>
