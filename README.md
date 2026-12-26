@@ -17,13 +17,13 @@
 Bản workspace này đã được cập nhật theo GitHub username hiện tại:
 
 ```text
-quanta-tect
+zeusyxa-tech
 ```
 
 URL project page đang dùng là:
 
 ```text
-https://quanta-tect.github.io/geo-viet/
+https://zeusyxa-tech.github.io/geo-viet/
 ```
 
 ## Cách đẩy lên GitHub Pages
@@ -38,7 +38,7 @@ https://quanta-tect.github.io/geo-viet/
    - **Folder**: `/ (root)`
 5. Save
 6. Đợi 1–3 phút, site sẽ có ở dạng:
-   - `https://quanta-tect.github.io/geo-viet/`
+   - `https://zeusyxa-tech.github.io/geo-viet/`
 
 ### Cách 2 — dùng Git local
 ```bash
@@ -46,7 +46,7 @@ git init
 git add .
 git commit -m "Initial GEO site"
 git branch -M main
-git remote add origin https://github.com/quanta-tect/geo-viet.git
+git remote add origin https://github.com/zeusyxa-tech/geo-viet.git
 git push -u origin main
 ```
 Sau đó bật Pages như ở Cách 1.
