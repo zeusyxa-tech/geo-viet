@@ -66,7 +66,7 @@
   }
 
   async function checkTechnical() {
-    const base = location.pathname.replace(/[^/]*$/, '');
+    const base = location.pathname.includes('/en/') ? '../' : location.pathname.replace(/[^/]*$/, '');
     const [robots, sitemap] = await Promise.allSettled([
       fetch(base + 'robots.txt', { cache: 'no-store' }),
       fetch(base + 'sitemap.xml', { cache: 'no-store' })
@@ -94,8 +94,7 @@
     }
     const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'PerplexityBot'];
     const checks = bots.map(bot => {
-      const escaped = bot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const block = robotsText.split(/(?=^User-agent:)/im).find(part => new RegExp('^User-agent:\\s*' + escaped + '\\s*$', 'im').test(part));
+      const block = robotsText.split(/(?=^User-agent:)/im).find(part => new RegExp('^User-agent:\\s*' + bot + '\\s*$', 'im').test(part));
       const allowed = block ? /^Allow:\s*\/(?:\s|$)/im.test(block) : /^User-agent:\s*\*[^\n]*\n(?:[^\n]*\n)*?Allow:\s*\//im.test(robotsText);
       return { bot, allowed };
     });
