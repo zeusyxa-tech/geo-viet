@@ -49,9 +49,19 @@
     const images = [...doc.querySelectorAll('img')];
     const missingAlt = images.filter(img => !img.hasAttribute('alt'));
     const links = [...doc.querySelectorAll('a[href]')];
+    const pageUrl = (() => {
+      try { return new URL(canonical || window.location.href, window.location.href); }
+      catch (_) { return new URL(window.location.href); }
+    })();
     const internalLinks = links.filter(a => {
-      const href = a.getAttribute('href') || '';
-      return href.startsWith('/') || href.startsWith('./') || href.startsWith('../') || (!/^[a-z][a-z0-9+.-]*:/i.test(href) && !href.startsWith('#'));
+      const href = (a.getAttribute('href') || '').trim();
+      if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) return false;
+      try {
+        const targetUrl = new URL(href, pageUrl);
+        return targetUrl.origin === pageUrl.origin;
+      } catch (_) {
+        return false;
+      }
     });
     const emptyLinks = links.filter(a => !(a.textContent || '').trim() && !a.querySelector('img[alt]'));
     const noindex = robots.includes('noindex');

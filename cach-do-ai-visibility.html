@@ -27,7 +27,7 @@
         "headline":"Cách đo AI visibility cho website",
         "description":"Hướng dẫn đo AI visibility cho website bằng Search Console, referral traffic từ AI domain, citation thủ công và checklist theo dõi hàng tuần.",
         "datePublished":"2026-07-15",
-        "dateModified":"2026-07-15",
+        "dateModified":"2026-12-27",
         "author":{"@type":"Organization","name":"GEO Việt Nam"},
         "publisher":{"@type":"Organization","name":"GEO Việt Nam"},
         "mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/cach-do-ai-visibility.html",
@@ -54,18 +54,23 @@
           {
             "@type":"Question",
             "name":"Có tool miễn phí để đo không?",
-            "acceptedAnswer":{"@type":"Answer","text":"Google Search Console đo AI Overviews. Bạn cũng có thể dùng prompt thủ công hoặc <a href="tool.html">tool audit</a>."}
+            "acceptedAnswer":{"@type":"Answer","text":"Google Search Console có báo cáo Generative AI performance cho Search; bạn cũng có thể dùng prompt thủ công hoặc tool audit."}
           }
         ]
       }
     ]
   }
   </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:image" content="https://zeusyxa-tech.github.io/geo-viet/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html">GEO Việt Nam</a>
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px">GEO Việt Nam</a>
       <nav>
         <a href="index.html">Trang chủ</a>
         <a href="checklist.html">Checklist</a>
@@ -77,8 +82,6 @@
 
   <main class="section">
     <article class="wrap narrow">
-      
-<article class="wrap narrow">
       <p class="eyebrow">Guide</p>
       <h1>Cách đo AI visibility cho website</h1>
       <p class="lead"><strong>AI visibility</strong> là mức độ website của bạn xuất hiện trong các câu trả lời AI như Google AI Overviews, ChatGPT Search và Perplexity. Nó khác rank và khác organic traffic. Bạn cần đo thêm impressions/clicks trong Search Console, traffic referral từ AI domain và số lần được nhắc khi test prompt mục tiêu.</p>
@@ -94,7 +97,7 @@
 
       <h2>Nên theo dõi chỉ số nào?</h2>
       <ul class="bullet-list">
-        <li><strong>Impressions/clicks trong Google Search Console</strong> cho AI Overviews.</li>
+        <li><strong>Clicks, impressions và CTR trong báo cáo Generative AI performance</strong> của Google Search Console cho AI Overviews và AI Mode.</li>
         <li>Referral từ <strong>chatgpt.com, perplexity.ai, copilot.microsoft.com</strong>.</li>
         <li>Số lần domain xuất hiện khi bạn test prompt mục tiêu.</li>
         <li>Thời gian cập nhật nội dung và lại được re-crawl.</li>
@@ -102,11 +105,15 @@
       </ul>
 
       <h2>Đo bằng Google Search Console như thế nào?</h2>
-      <p>Từ tháng 7/2025, Google Search Console có báo cáo riêng cho AI Overviews và Tổng quan AI. Bạn vào Trải nghiệm tìm kiếm → AI Overviews để xem impressions, clicks và CTR của feature này.</p>
+      <p>Google công bố báo cáo riêng <strong>Generative AI performance</strong> ngày 03/06/2026 và hoàn tất triển khai toàn cầu ngày 31/08/2026. Trong Search Console, chọn property rồi mở <strong>Performance → Generative AI</strong> nếu mục này hiển thị trong menu. Bạn cũng có thể mở trực tiếp <a href="https://search.google.com/search-console/performance/search-analytics/ai" target="_blank" rel="noopener">báo cáo Generative AI performance</a>. Trang trợ giúp chính thức của Google cung cấp nút mở báo cáo trực tiếp nhưng không mô tả breadcrumb menu cố định cho mọi giao diện.</p>
       <ul class="bullet-list">
-        <li>Mỗi URL được hiển thị trong AI Overviews sẽ có impression riêng.</li>
-        <li>So sánh impressions AI Overviews với clicks thực tế để thấy mức độ decay.</li>
-        <li>Dùng filter theo trang hoặc nhóm trang để đo từng thematic cluster.</li>
+        <li>Báo cáo Search bao gồm <strong>AI Overviews và AI Mode</strong>; Discover có báo cáo Generative AI riêng.</li>
+        <li>Các chỉ số hiện có là <strong>Clicks, Impressions và CTR</strong>. Clicks và CTR được bổ sung ngày 01/12/2026; khi ra mắt, báo cáo ban đầu tập trung vào impressions.</li>
+        <li>Các dimension gồm <strong>Pages, Countries, Dates và Devices</strong>; có bộ lọc Search type (Web: text-based / Web: multimodal).</li>
+        <li>Báo cáo không có dimension truy vấn. Nhóm truy vấn AI được xem riêng trong Search Console Insights khi khả dụng.</li>
+        <li>Biểu đồ tổng hợp impressions theo property; nhiều link của cùng site trong một phản hồi có thể được tính là một impression tổng. Bảng Pages có cách tổng hợp riêng.</li>
+        <li>Nếu không thấy báo cáo, property có thể chưa có đủ impressions từ tính năng AI hoặc đã bị loại khỏi Search generative AI features.</li>
+        <li>Đọc <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">thông báo ra mắt của Google</a> và <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">tài liệu chỉ số chính thức</a>.</li>
         <li>Kết hợp với <a href="checklist.html">checklist GEO 30 ngày</a> để đánh giá tiến độ.</li>
       </ul>
 
@@ -134,7 +141,7 @@
 
       <h2>Checklist theo dõi hàng tuần</h2>
       <ul class="bullet-list">
-        <li>Mở Google Search Console, ghi impressions/clicks trong AI Overviews.</li>
+        <li>Mở báo cáo Generative AI performance, ghi clicks, impressions và CTR; so sánh theo Pages, Countries, Dates, Devices.</li>
         <li>Kiểm tra referral traffic từ chatgpt.com, perplexity.ai, copilot.microsoft.com.</li>
         <li>Chạy thử 3–5 prompt mục tiêu, ghi lại citation.</li>
         <li>Đối chiếu sitemap.xml và lastmod: bài nào quá 60 ngày chưa cập nhật?</li>
@@ -149,12 +156,16 @@
           <p>Organic traffic đo bằng click từ SERP. AI visibility đo bằng sự xuất hiện trong câu trả lời AI, dù người dùng có click hay không.</p>
         </details>
         <details>
-          <summary>Tại sao impressions AI Overviews cao nhưng clicks thấp?</summary>
-          <p>AI Overviews cung cấp câu trả lời trực tiếp nên nhiều người dùng không click tiếp. Đây là hiện tượng zero-click chủ động.</p>
+          <summary>Báo cáo Generative AI performance có những chỉ số nào?</summary>
+          <p>Báo cáo Search hiện có clicks, impressions và CTR; bảng phân nhóm theo Pages, Countries, Dates và Devices. Báo cáo bao gồm AI Overviews và AI Mode, không đo ChatGPT hay Perplexity.</p>
         </details>
         <details>
           <summary>Làm sao tăng AI visibility nhanh?</summary>
           <p>Viết bài mới theo answer-first, cập nhật lại bài cũ, thêm internal links mạnh và gửi lại sitemap sau mỗi bước cập nhật.</p>
+        </details>
+        <details>
+          <summary>Báo cáo Generative AI performance ra mắt khi nào?</summary>
+          <p>Google công bố báo cáo ngày 03/06/2026 và hoàn tất triển khai toàn cầu ngày 31/08/2026. Clicks và CTR được bổ sung ngày 01/12/2026.</p>
         </details>
         <details>
           <summary>Tool nào đo AI visibility?</summary>

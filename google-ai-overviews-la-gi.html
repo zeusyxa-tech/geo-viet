@@ -27,7 +27,7 @@
         "headline":"Google AI Overviews là gì?",
         "description":"Google AI Overviews là tính năng tổng hợp câu trả lời AI trên Google Search. Xem cách khác AI Mode, sai lầm tối ưu và checklist bắt đầu.",
         "datePublished":"2026-07-15",
-        "dateModified":"2026-07-15",
+        "dateModified":"2026-12-27",
         "author":{"@type":"Organization","name":"GEO Việt Nam"},
         "publisher":{"@type":"Organization","name":"GEO Việt Nam"},
         "mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/google-ai-overviews-la-gi.html",
@@ -54,18 +54,23 @@
           {
             "@type":"Question",
             "name":"Có cần thêm schema đặc biệt không?",
-            "acceptedAnswer":{"@type":"Answer","text":"FAQPage và Article schema đã giúp ích nhiều. Google cũng đọc các cấu trúc nội dung rõ ràng."}
+            "acceptedAnswer":{"@type":"Answer","text":"Không cần schema đặc biệt để xuất hiện trong AI Overviews. Dùng structured data phù hợp cho mục đích SEO và rich results, nhưng không có schema riêng cho generative AI."}
           }
         ]
       }
     ]
   }
   </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:image" content="https://zeusyxa-tech.github.io/geo-viet/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="index.html">GEO Việt Nam</a>
+      <a class="brand" href="index.html"><img src="logo.svg" alt="" width="32" height="32" style="vertical-align:middle;margin-right:8px">GEO Việt Nam</a>
       <nav>
         <a href="index.html">Trang chủ</a>
         <a href="checklist.html">Checklist</a>
@@ -77,8 +82,6 @@
 
   <main class="section">
     <article class="wrap narrow">
-      
-<article class="wrap narrow">
       <p class="eyebrow">Guide</p>
       <h1>Google AI Overviews là gì?</h1>
       <p class="lead"><strong>Google AI Overviews</strong> là tính năng tổng hợp câu trả lời bằng AI hiển thị ngay trên trang kết quả tìm kiếm. Thay vì chỉ liệt kê blue links, Google tóm tắt thông tin từ nhiều nguồn thành một khối trả lời có trích dẫn. Đây là nền đèn cho ai muốn nội dung được AI nhắc đến thay vì chỉ được click.</p>
@@ -151,7 +154,11 @@
         </details>
         <details>
           <summary>Làm sao biết mình đã được AI Overviews cite?</summary>
-          <p>Dùng Google Search Console, mục Trải nghiệm tìm kiếm → AI Overviews và Tổng quan AI, hoặc thử nghiệm bằng các prompt mục tiêu với cấu trúc domain: ai overviews.</p>
+          <p>Dùng báo cáo Generative AI performance trong Google Search Console: Performance → Generative AI (nếu mục này xuất hiện trong menu), hoặc mở <a href="https://support.google.com/webmasters/answer/16984139" target="_blank" rel="noopener">hướng dẫn chính thức và nút mở báo cáo</a>. Báo cáo Search theo dõi clicks, impressions và CTR cho AI Overviews và AI Mode.</p>
+        </details>
+        <details>
+          <summary>Google Search Console có báo cáo riêng cho AI Overviews từ khi nào?</summary>
+          <p>Google công bố báo cáo Generative AI performance ngày 03/06/2026; triển khai toàn cầu hoàn tất ngày 31/08/2026. Clicks và CTR được bổ sung ngày 01/12/2026. Xem <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">thông báo Google</a>.</p>
         </details>
         <details>
           <summary>Site GitHub Pages có làm được không?</summary>

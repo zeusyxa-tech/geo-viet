@@ -69,10 +69,10 @@ File key đang nằm ở root của repo:
 1fafe5e3047fae5502b4a3d3709aa581.txt
 ```
 
-URL ping thủ công khi có bài mới:
+URL ping thủ công khi có bài mới (ví dụ):
 
 ```text
-https://www.bing.com/indexnow?url=FULL_URL&key=1fafe5e3047fae5502b4a3d3709aa581
+https://www.bing.com/indexnow?url=https%3A%2F%2Fzeusyxa-tech.github.io%2Fgeo-viet%2Fcach-len-chatgpt-search.html&key=1fafe5e3047fae5502b4a3d3709aa581&keyLocation=https%3A%2F%2Fzeusyxa-tech.github.io%2Fgeo-viet%2F1fafe5e3047fae5502b4a3d3709aa581.txt
 ```
 
 Thay `FULL_URL` bằng URL đầy đủ của bài mới. Chi tiết xem `indexnow-setup.md`.
