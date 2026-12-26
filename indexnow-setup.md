@@ -24,9 +24,9 @@ Content-Type: application/json
 {
   "host": "zeusyxa-tech.github.io",
   "key": "1fafe5e3047fae5502b4a3d3709aa581",
-  "keyLocation": "https://quanta-tect.github.io/geo-viet/1fafe5e3047fae5502b4a3d3709aa581.txt",
+  "keyLocation": "https://zeusyxa-tech.github.io/geo-viet/1fafe5e3047fae5502b4a3d3709aa581.txt",
   "urlList": [
-    "https://quanta-tect.github.io/geo-viet/cach-len-chatgpt-search.html"
+    "https://zeusyxa-tech.github.io/geo-viet/cach-len-chatgpt-search.html"
   ]
 }
 ```
