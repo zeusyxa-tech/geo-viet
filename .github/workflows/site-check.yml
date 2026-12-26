@@ -27,4 +27,6 @@ jobs:
       - name: Validate HTML resources and JSON-LD
         run: node scripts/validate-site.mjs
       - name: Check automation and dashboard JavaScript syntax
-        run: |\n          node --check scripts/submit-indexnow.mjs\n          node --check growth-dashboard.js\n
+        run: |
+          node --check scripts/submit-indexnow.mjs
+          node --check growth-dashboard.js
