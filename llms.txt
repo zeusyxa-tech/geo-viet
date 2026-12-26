@@ -18,6 +18,10 @@
 - /en/seo-vs-geo-vs-aeo.html: Comparison of SEO, GEO, and AEO.
 - /en/oai-searchbot.html: Explanation of OAI-SearchBot and GPTBot.
 - /en/get-into-chatgpt-search.html: Website readiness guide for ChatGPT Search.
+- /en/llms-txt.html: Practical guidance on the llms.txt proposal.
+- /en/robots-for-ai-crawlers.html: robots.txt guidance for search and AI crawlers.
+- /en/perplexity-citations.html: How citations work in Perplexity and how to monitor them.
+- /en/measure-ai-visibility.html: A measurement framework for AI search visibility.
 
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
