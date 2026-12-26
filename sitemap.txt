@@ -39,4 +39,4 @@ https://zeusyxa-tech.github.io/geo-viet/en/search-console-crawlability.html
 https://zeusyxa-tech.github.io/geo-viet/en/geo-content-clusters.html
 https://zeusyxa-tech.github.io/geo-viet/en/content-freshness-maintenance.html
 https://zeusyxa-tech.github.io/geo-viet/audit.html
-https://zeusyxa-tech.github.io/geo-viet/en/audit.html
+https://zeusyxa-tech.github.io/geo-viet/en/audit.html\nhttps://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html\nhttps://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html\n
