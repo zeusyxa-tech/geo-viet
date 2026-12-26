@@ -11,7 +11,8 @@
 - /en/: English landing page for GEO and AI search visibility.
 - /en/geo-basics.html: English introduction to Generative Engine Optimization.
 - /en/tool.html: English GEO website audit prompt generator.
-- /en/audit.html: Browser-based on-page HTML audit for GEO and SEO.\n- /en/growth-dashboard.html: English version of the GEO Growth Dashboard.
+- /en/audit.html: Browser-based on-page HTML audit for GEO and SEO.
+- /en/growth-dashboard.html: English version of the GEO Growth Dashboard.
 
 ## English pages
 - /en/: English landing page for GEO and AI search visibility.
