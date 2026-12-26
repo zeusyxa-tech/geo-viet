@@ -6,6 +6,8 @@
 - `index.html` — landing page trụ cột
 - `checklist.html` — checklist GEO 30 ngày
 - `tool.html` — tool tạo prompt audit GEO
+- `audit.html` — GEO Audit 2.0: kiểm tra HTML on-page trực tiếp trong trình duyệt
+- `audit.js` — logic phân tích HTML cục bộ
 - `styles.css` — style chung
 - `script.js` — JS cho tool
 - `robots.txt`
@@ -98,6 +100,9 @@ Thay `FULL_URL` bằng URL đầy đủ của bài mới. Chi tiết xem `indexn
 - `INTERNAL_LINKING_AUDIT.md` — audit internal linking toàn site.
 - `NEXT_10_ARTICLES.md` — roadmap 10 bài tiếp theo.
 - Phase 7: thêm 3 bài ưu tiên cao: `cach-kiem-tra-perplexity-citation.html`, `ga4-cho-site-geo-bao-cao.html`, `llms-txt-best-practice-2026.html`.
+
+## GEO Audit Tool 2.0
+Công cụ `audit.html` cho phép người dùng dán mã nguồn HTML hoặc tải file `.html` lên để kiểm tra title, meta description, canonical, heading, JSON-LD, alt ảnh, liên kết và chỉ thị noindex. Phân tích diễn ra ngay trong trình duyệt; công cụ không crawl URL hoặc toàn website.
 
 ## Analytics
 Toàn bộ site hiện đang dùng <strong>Plausible analytics placeholder</strong>. Bạn có thể thay bằng GA4 measurement ID sau này nếu muốn.
