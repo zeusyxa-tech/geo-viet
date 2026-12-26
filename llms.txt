@@ -9,6 +9,7 @@
 - /en/: English landing page for GEO and AI search visibility.
 - /en/geo-basics.html: English introduction to Generative Engine Optimization.
 - /en/tool.html: English GEO website audit prompt generator.
+- /en/audit.html: Browser-based on-page HTML audit for GEO and SEO.
 
 ## English pages
 - /en/: English landing page for GEO and AI search visibility.
@@ -45,6 +46,7 @@
 - /llms-txt-co-can-khong.html: Phân tích thực tế về llms.txt.
 - /checklist.html: Checklist GEO 30 ngày cho site mới.
 - /tool.html: Tool tạo prompt audit GEO miễn phí.
+- /audit.html: Công cụ kiểm tra HTML on-page cho GEO và SEO, chạy cục bộ trong trình duyệt.
 - /google-ai-overviews-la-gi.html: Google AI Overviews là gì, khác AI Mode, sai lầm tối ưu và checklist bắt đầu.
 - /perplexity-citation-la-gi.html: Perplexity citation là gì, cách tăng cơ hội được cite, sai lầm phổ biến.
 - /cach-do-ai-visibility.html: Cách đo AI visibility bằng Search Console, referral traffic và citation thủ công.
