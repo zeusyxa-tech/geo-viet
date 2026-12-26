@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Improve Your Website's Eligibility for ChatGPT Search | GEO Việt Nam</title>
+  <meta name="description" content="A practical guide to public access, OAI-SearchBot, crawlability, useful content, and measuring observed visibility in ChatGPT Search.">
+  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html">
+  <link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html">
+  <link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/cach-len-chatgpt-search.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Improve Your Website's Eligibility for ChatGPT Search">
+  <meta property="og:description" content="A practical guide to public access, OAI-SearchBot, crawlability, useful content, and measuring observed visibility in ChatGPT Search.">
+  <meta property="og:url" content="https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Improve Your Website's Eligibility for ChatGPT Search","description":"A practical guide to public access, OAI-SearchBot, crawlability, useful content, and measuring observed visibility in ChatGPT Search.","inLanguage":"en","author":{"@type":"Organization","name":"GEO Việt Nam"},"publisher":{"@type":"Organization","name":"GEO Việt Nam"},"mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/en/get-into-chatgpt-search.html"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="./">GEO Việt Nam</a>
+  <nav><a href="./">English home</a><a href="geo-basics.html">GEO basics</a><a href="../cach-len-chatgpt-search.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="tool.html">Audit tool</a></nav>
+</div></header>
+<main class="section"><article class="wrap narrow">
+<p class="eyebrow">ChatGPT Search</p><h1>How to improve your website's eligibility for ChatGPT Search</h1>
+<p class="lead">There is no guaranteed way to make a page appear in ChatGPT Search. Website owners can improve the conditions for discovery by keeping important pages public, reviewing crawler access, publishing useful and verifiable information, and maintaining a technically accessible site.</p>
+<h2>What is ChatGPT Search?</h2><p>ChatGPT can search the web and provide answers with links to relevant sources. Search results and citations may vary by query, context, and time. A page being crawlable does not guarantee that it will be selected for a particular answer.</p>
+<h2>Why OAI-SearchBot matters</h2><p>OpenAI identifies OAI-SearchBot as a crawler for search. If your publishing goal includes visibility in ChatGPT search experiences, review whether this crawler can access your public pages. See <a href="oai-searchbot.html">the OAI-SearchBot guide</a> for a more detailed explanation.</p>
+<div class="note"><strong>OAI-SearchBot is not GPTBot.</strong> They serve different purposes. Review their access rules independently rather than assuming that allowing one requires allowing the other.</div>
+<h2>Website readiness checklist</h2><ol><li><strong>Public access:</strong> important pages should load without login or an interstitial that prevents access.</li><li><strong>Crawler policy:</strong> review robots.txt and make sure the intended search crawler is not disallowed.</li><li><strong>Infrastructure:</strong> check CDN, firewall, bot mitigation, and rate-limiting rules.</li><li><strong>Readable content:</strong> put the main information in accessible HTML and avoid hiding essential text behind scripts or interactions.</li><li><strong>Discovery:</strong> maintain an XML sitemap and descriptive internal links.</li><li><strong>Quality:</strong> publish original, useful information with clear authorship and evidence.</li><li><strong>Maintenance:</strong> fix broken links, outdated facts, and technical errors.</li></ol>
+<h2>What content is easier for readers and systems to understand?</h2><ul class="bullet-list"><li>Begin with a direct, accurate answer to the page's main question.</li><li>Use descriptive headings that match the section's subject.</li><li>Support factual claims with primary sources, data, or transparent methods.</li><li>Use comparison tables and checklists when they genuinely clarify a topic.</li><li>Include concrete examples and explain their limitations.</li><li>Keep related pages connected through meaningful internal links.</li></ul>
+<h2>Example crawler rule</h2><div class="code-block"><pre><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.xml</code></pre></div><p>This example expresses one possible publishing policy: allow search crawling while disallowing GPTBot. It is not a universal recommendation. Confirm that the policy matches your preferences and the provider's latest documentation.</p>
+<h2>Common troubleshooting steps</h2><ul class="bullet-list"><li>Check whether robots.txt blocks the crawler.</li><li>Inspect server logs for denied requests or repeated errors.</li><li>Review CDN and WAF rules for automated traffic.</li><li>Confirm that the canonical URL is correct and the page is not marked noindex unintentionally.</li><li>Test that the page loads without requiring a browser session.</li></ul>
+<h2>How to monitor visibility</h2><p>Choose a fixed set of relevant prompts and record the date, wording, region or language context, whether your page is cited, and which URL is cited. Repeat the test over time. Separately monitor referral traffic in analytics. These are observations, not a complete measure of how every user experiences search.</p>
+<h2>FAQ</h2><div class="faq"><details open><summary>Can a new website appear in ChatGPT Search?</summary><p>A new website may be discovered if it is public and accessible, but there is no guaranteed inclusion timeline or citation outcome.</p></details><details><summary>Do I need to allow GPTBot?</summary><p>Not necessarily for search crawler access. OAI-SearchBot and GPTBot have separate purposes; make a deliberate policy decision for each.</p></details><details><summary>Does a GitHub Pages website qualify?</summary><p>A public static site can be accessible to crawlers. Check the deployed URL, robots.txt, sitemap, canonical URLs, and page content after publishing.</p></details><details><summary>How long does it take to appear?</summary><p>There is no reliable universal timeline. Discovery and selection depend on crawler access, indexing systems, query relevance, and other factors.</p></details></div>
+<div class="cta-row"><a class="btn btn-primary" href="tool.html">Try the GEO audit tool</a><a class="btn btn-secondary" href="./">English home</a></div>
+<h2>Related reading</h2>
+<div class="article-grid compact">
+<a class="article-card" href="geo-basics.html"><span class="kicker">Fundamentals</span><h3>What is GEO?</h3><p>Understand the foundations of generative engine optimization.</p></a>
+<a class="article-card" href="checklist.html"><span class="kicker">Action plan</span><h3>30-day GEO checklist</h3><p>A practical sequence for a new website.</p></a>
+<a class="article-card" href="oai-searchbot.html"><span class="kicker">Technical guide</span><h3>OAI-SearchBot</h3><p>Understand crawler access and search visibility.</p></a>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Independent educational resources about SEO, GEO, and AI search visibility.</p></div><div><a href="./">English home</a><a href="../index.html" hreflang="vi">Vietnamese site</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body></html>
