@@ -26,5 +26,7 @@ jobs:
           node-version: 22
       - name: Validate HTML resources and JSON-LD
         run: node scripts/validate-site.mjs
-      - name: Check IndexNow notifier syntax
-        run: node --check scripts/submit-indexnow.mjs
+      - name: Check automation and dashboard JavaScript syntax
+        run: |
+          node --check scripts/submit-indexnow.mjs
+          node --check growth-dashboard.js
