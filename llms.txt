@@ -5,6 +5,11 @@
 ## Site root
 - https://zeusyxa-tech.github.io/geo-viet/
 
+## English pages
+- /en/: English landing page for GEO and AI search visibility.
+- /en/geo-basics.html: English introduction to Generative Engine Optimization.
+- /en/tool.html: English GEO website audit prompt generator.
+
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
 - /about.html: Giới thiệu site GEO Việt Nam và mục tiêu.
