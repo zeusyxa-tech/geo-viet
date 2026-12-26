@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Configure robots.txt for AI Crawlers | GEO Việt Nam</title>
+<meta name="description" content="Understand crawler-specific robots.txt rules, separate search and training preferences, and avoid treating robots.txt as access security.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://zeusyxa-tech.github.io/geo-viet/en/robots-for-ai-crawlers.html">
+<link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/robots-for-ai-crawlers.html">
+<link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/robots-txt-cho-ai-crawler.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Configure robots.txt for AI Crawlers">
+<meta property="og:description" content="Understand crawler-specific robots.txt rules, separate search and training preferences, and avoid treating robots.txt as access security.">
+<meta property="og:url" content="https://zeusyxa-tech.github.io/geo-viet/en/robots-for-ai-crawlers.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Configure robots.txt for AI Crawlers","description":"Understand crawler-specific robots.txt rules, separate search and training preferences, and avoid treating robots.txt as access security.","inLanguage":"en","author":{"@type":"Organization","name":"GEO Việt Nam"},"publisher":{"@type":"Organization","name":"GEO Việt Nam"},"mainEntityOfPage":"https://zeusyxa-tech.github.io/geo-viet/en/robots-for-ai-crawlers.html"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="./">GEO Việt Nam</a><nav><a href="./">English home</a><a href="geo-basics.html">GEO basics</a><a href="../robots-txt-cho-ai-crawler.html" lang="vi" hreflang="vi">Tiếng Việt</a><a href="tool.html">Audit tool</a></nav></div></header>
+<main class="section"><article class="wrap narrow">
+<p class="eyebrow">Technical utility</p><h1>How to configure robots.txt for AI crawlers</h1>
+<p class="lead"><code>robots.txt</code> is a public text file at a site's root that gives compliant crawlers instructions about which URL paths they may request. It is not authentication, a firewall, or a guarantee that every bot will obey. Configure rules according to your publishing policy and verify the behavior of each provider.</p>
+<h2>What does robots.txt control?</h2><p>A robots.txt file provides crawler instructions for paths on a host. It is useful for managing crawl traffic and directing compliant crawlers, but it should not be used to protect confidential information. Google notes that a disallowed URL may still be discovered and shown in search results without its content being crawled. Use authentication or another access-control mechanism for private material.</p>
+<p>Official reference: <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google Search Central — Introduction to robots.txt</a>.</p>
+<h2>Different crawlers have different purposes</h2><ul class="bullet-list"><li><strong>Googlebot:</strong> Google's general search crawler.</li><li><strong>OAI-SearchBot:</strong> OpenAI crawler associated with search discovery.</li><li><strong>GPTBot:</strong> OpenAI crawler associated with collecting content that may be used to improve generative AI models.</li><li><strong>PerplexityBot:</strong> Perplexity crawler used to surface and link websites in Perplexity search results.</li><li><strong>Perplexity-User:</strong> Perplexity user-triggered fetcher, distinct from its general crawler.</li></ul>
+<p>Provider documentation: <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI crawlers</a> and <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener">Perplexity crawlers</a>.</p>
+<h2>Example: allow search crawlers, disallow GPTBot</h2><div class="code-block"><pre><code>User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.xml</code></pre></div>
+<p>This is an example policy, not a universal recommendation. It allows the named search-related crawlers while disallowing GPTBot. Choose it only if that matches your content and licensing preferences. If you want to block all automated access from a provider, review that provider's full list of user agents and controls.</p>
+<h2>Example: broad default access</h2><div class="code-block"><pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://zeusyxa-tech.github.io/geo-viet/sitemap.xml</code></pre></div><p>A broad allow rule does not override a more specific rule for a named crawler. Check the complete file for overlapping groups and provider-specific syntax.</p>
+<h2>Important limitations</h2><ul class="bullet-list"><li>Robots rules are voluntary instructions for compliant crawlers, not a security boundary.</li><li>Blocking crawl does not necessarily remove a URL already known to a search engine.</li><li>A CDN, firewall, bot-management product, or rate limiter can block a crawler even when robots.txt allows it.</li><li>Each provider may publish separate IP ranges, user-agent names, and verification guidance.</li><li>Changes may take time to be fetched and reflected by the crawler.</li></ul>
+<h2>How to test your configuration</h2><ol><li>Open the exact robots.txt file at the root of the deployed host.</li><li>Check spelling and casing of every user-agent token against current provider documentation.</li><li>Review the rule group that applies to each crawler and path.</li><li>Check server or CDN logs for requests and denied responses.</li><li>Confirm that public pages return successful responses without login or browser challenges.</li><li>Re-test after changing hosting, CDN, or security settings.</li></ol>
+<h2>FAQ</h2><div class="faq"><details open><summary>Does allowing OAI-SearchBot guarantee a ChatGPT citation?</summary><p>No. It only addresses crawler access. It does not guarantee selection, ranking, or citation.</p></details><details><summary>Can I allow search crawling but block model-training crawling?</summary><p>Some providers document separate crawlers for these purposes. You can set independent rules, but verify the current user-agent names and policies before deploying.</p></details><details><summary>Can robots.txt protect private documents?</summary><p>No. Use authentication or proper server-side access controls. robots.txt is public and does not enforce security.</p></details></div>
+<div class="cta-row"><a class="btn btn-primary" href="tool.html">Try the GEO audit tool</a><a class="btn btn-secondary" href="./">English home</a></div>
+<h2>Related reading</h2><div class="article-grid compact">
+<a class="article-card" href="geo-basics.html"><span class="kicker">Fundamentals</span><h3>What is GEO?</h3><p>Learn the foundations of generative engine optimization.</p></a>
+<a class="article-card" href="checklist.html"><span class="kicker">Action plan</span><h3>30-day GEO checklist</h3><p>A practical roadmap for a new website.</p></a>
+<a class="article-card" href="measure-ai-visibility.html"><span class="kicker">Measurement</span><h3>Measure AI visibility</h3><p>Combine Search Console, referrals, and citation observations.</p></a>
+</div>
+</article></main>
+<footer class="site-footer"><div class="wrap footer-grid"><div><strong>GEO Việt Nam</strong><p>Independent educational resources about SEO, GEO, and AI search visibility.</p></div><div><a href="./">English home</a><a href="../index.html" hreflang="vi">Vietnamese site</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></div></div></footer>
+</body></html>
