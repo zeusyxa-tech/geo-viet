@@ -27,6 +27,12 @@
 - /en/ga4-for-geo-sites.html: GA4 setup for a GEO website.
 - /en/ga4-ai-referral-report.html: Reporting AI referral traffic in GA4.
 
+## Additional English technical and content guides
+- /en/indexnow-for-bing.html: Using IndexNow to notify participating search engines about URL changes.
+- /en/search-console-crawlability.html: Checking Google crawling and indexing with Search Console.
+- /en/geo-content-clusters.html: Building pillar pages and supporting GEO content clusters.
+- /en/content-freshness-maintenance.html: Updating existing content for accuracy and relevance.
+
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
 - /about.html: Giới thiệu site GEO Việt Nam và mục tiêu.
