@@ -22,6 +22,10 @@
 - /en/robots-for-ai-crawlers.html: robots.txt guidance for search and AI crawlers.
 - /en/perplexity-citations.html: How citations work in Perplexity and how to monitor them.
 - /en/measure-ai-visibility.html: A measurement framework for AI search visibility.
+- /en/google-ai-mode.html: Google AI Mode explained for website owners.
+- /en/google-ai-overviews.html: Google AI Overviews and content guidance.
+- /en/ga4-for-geo-sites.html: GA4 setup for a GEO website.
+- /en/ga4-ai-referral-report.html: Reporting AI referral traffic in GA4.
 
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
