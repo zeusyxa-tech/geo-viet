@@ -10,6 +10,15 @@
 - /en/geo-basics.html: English introduction to Generative Engine Optimization.
 - /en/tool.html: English GEO website audit prompt generator.
 
+## English pages
+- /en/: English landing page for GEO and AI search visibility.
+- /en/geo-basics.html: English introduction to Generative Engine Optimization.
+- /en/tool.html: English GEO website audit prompt generator.
+- /en/checklist.html: 30-day GEO implementation checklist for a new website.
+- /en/seo-vs-geo-vs-aeo.html: Comparison of SEO, GEO, and AEO.
+- /en/oai-searchbot.html: Explanation of OAI-SearchBot and GPTBot.
+- /en/get-into-chatgpt-search.html: Website readiness guide for ChatGPT Search.
+
 ## Important pages
 - /index.html: Trang trụ cột về GEO, ChatGPT Search, Google AI, Perplexity.
 - /about.html: Giới thiệu site GEO Việt Nam và mục tiêu.
