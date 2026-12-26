@@ -240,4 +240,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/ga4-ai-referral-report.html"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/ga4-cho-site-geo-bao-cao.html"/>
   </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/indexnow-for-bing.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/indexnow-for-bing.html"/>
+  </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/search-console-crawlability.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/search-console-crawlability.html"/>
+  </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/geo-content-clusters.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/geo-content-clusters.html"/>
+  </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/content-freshness-maintenance.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/content-freshness-maintenance.html"/>
+  </url>
 </urlset>
