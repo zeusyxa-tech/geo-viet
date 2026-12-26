@@ -101,7 +101,7 @@ Thay `FULL_URL` bằng URL đầy đủ của bài mới. Chi tiết xem `indexn
 - `NEXT_10_ARTICLES.md` — roadmap 10 bài tiếp theo.
 - Phase 7: thêm 3 bài ưu tiên cao: `cach-kiem-tra-perplexity-citation.html`, `ga4-cho-site-geo-bao-cao.html`, `llms-txt-best-practice-2026.html`.
 
-## GEO Audit Tool 2.0
+## GEO Growth Dashboard\n\nThe bilingual `growth-dashboard.html` and `en/growth-dashboard.html` pages check the published robots.txt and XML sitemap, and import search, analytics, and manually verified citation metrics from CSV. Imported data is stored in the current browser only. This static dashboard does not connect to private Google/Bing accounts, crawl external sites, or verify AI citations automatically.\n\n## GEO Audit Tool 2.0
 Công cụ `audit.html` cho phép người dùng dán mã nguồn HTML hoặc tải file `.html` lên để kiểm tra title, meta description, canonical, heading, JSON-LD, alt ảnh, liên kết và chỉ thị noindex. Phân tích diễn ra ngay trong trình duyệt; công cụ không crawl URL hoặc toàn website.
 
 ## Analytics
