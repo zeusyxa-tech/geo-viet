@@ -162,7 +162,10 @@ export default {
       }
       if (url.pathname === "/" && request.method === "GET") return json({ service: "geo-viet-api", message: "GEO Viet API is running. See /health." }, 200, headers);
       if (url.pathname === "/auth/google/start" && request.method === "GET") return startGoogleOAuth(env);
-      if (url.pathname === "/auth/google/callback" && request.method === "GET") {\n        if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);\n        return googleCallback(request, env);\n      }
+      if (url.pathname === "/auth/google/callback" && request.method === "GET") {
+        if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);
+        return googleCallback(request, env);
+      }
       if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
       if (url.pathname === "/auth/session" && request.method === "GET") {
         const userId = await authenticate(request, env);
