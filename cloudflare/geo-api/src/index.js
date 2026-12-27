@@ -1,0 +1,179 @@
+const ALLOWED_ORIGINS = new Set(["https://zeusyxa-tech.github.io"]);
+const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN = "https://oauth2.googleapis.com/token";
+const GOOGLE_USERINFO = "https://openidconnect.googleapis.com/v1/userinfo";
+const SCOPES = [
+  "openid",
+  "email",
+  "https://www.googleapis.com/auth/webmasters.readonly",
+  "https://www.googleapis.com/auth/analytics.readonly",
+];
+const FRONTEND_CALLBACK = "https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html";
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+  });
+}
+function corsHeaders(origin) {
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type, authorization",
+    "access-control-allow-credentials": "true",
+    "access-control-max-age": "86400",
+    "vary": "Origin",
+  };
+}
+const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
+  .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+const fromB64 = (value) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+async function sha256(value) {
+  return b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
+}
+async function encryptionKey(env) {
+  if (!env.TOKEN_ENCRYPTION_KEY) throw new Error("encryption_not_configured");
+  const raw = fromB64(env.TOKEN_ENCRYPTION_KEY);
+  if (raw.length !== 32) throw new Error("invalid_encryption_key");
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function encrypt(value, env) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await encryptionKey(env);
+  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(value));
+  return `${b64url(iv)}.${b64url(ciphertext)}`;
+}
+async function decrypt(value, env) {
+  const [iv, ciphertext] = value.split(".");
+  const key = await encryptionKey(env);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(iv) }, key, fromB64(ciphertext));
+  return new TextDecoder().decode(plain);
+}
+function randomToken(bytes = 32) {
+  return b64url(crypto.getRandomValues(new Uint8Array(bytes)));
+}
+async function saveSession(db, userId) {
+  const token = randomToken();
+  const now = Math.floor(Date.now() / 1000);
+  await db.prepare("INSERT INTO api_sessions (session_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
+    .bind(await sha256(token), userId, now + 3600, now).run();
+  return token;
+}
+async function authenticate(request, env) {
+  const match = /^Bearer ([A-Za-z0-9_-]{40,})$/.exec(request.headers.get("Authorization") || "");
+  if (!match) return null;
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT user_id FROM api_sessions WHERE session_hash = ? AND expires_at > ?")
+    .bind(await sha256(match[1]), now).first();
+  return row?.user_id || null;
+}
+async function startGoogleOAuth(env) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_REDIRECT_URI || !env.TOKEN_ENCRYPTION_KEY) {
+    return json({ error: "oauth_not_configured" }, 503);
+  }
+  const state = randomToken();
+  const verifier = randomToken(48);
+  const challenge = await sha256(verifier);
+  const now = Math.floor(Date.now() / 1000);
+  await env.DB.prepare("INSERT INTO oauth_states (state_hash, code_verifier_ciphertext, expires_at, created_at) VALUES (?, ?, ?, ?)")
+    .bind(await sha256(state), await encrypt(verifier, env), now + 600, now).run();
+  const url = new URL(GOOGLE_AUTH);
+  url.search = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: env.GOOGLE_REDIRECT_URI,
+    response_type: "code",
+    scope: SCOPES.join(" "),
+    access_type: "offline",
+    prompt: "consent",
+    include_granted_scopes: "true",
+    state,
+    code_challenge: challenge,
+    code_challenge_method: "S256",
+  }).toString();
+  return Response.redirect(url.toString(), 302);
+}
+async function googleCallback(request, env) {
+  const url = new URL(request.url);
+  const state = url.searchParams.get("state");
+  const code = url.searchParams.get("code");
+  if (!state || !code || url.searchParams.has("error")) return json({ error: "oauth_callback_invalid" }, 400);
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT state_hash, code_verifier_ciphertext FROM oauth_states WHERE state_hash = ? AND expires_at > ?")
+    .bind(await sha256(state), now).first();
+  if (!row) return json({ error: "oauth_state_invalid_or_expired" }, 400);
+  await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ?").bind(row.state_hash).run();
+  const verifier = await decrypt(row.code_verifier_ciphertext, env);
+  const tokenResponse = await fetch(GOOGLE_TOKEN, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: env.GOOGLE_REDIRECT_URI, grant_type: "authorization_code", code_verifier: verifier,
+    }),
+  });
+  if (!tokenResponse.ok) return json({ error: "google_token_exchange_failed" }, 502);
+  const tokens = await tokenResponse.json();
+  if (!tokens.refresh_token || !tokens.access_token) return json({ error: "google_refresh_token_missing_revoke_and_reconnect" }, 400);
+  const profileResponse = await fetch(GOOGLE_USERINFO, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
+  if (!profileResponse.ok) return json({ error: "google_profile_fetch_failed" }, 502);
+  const profile = await profileResponse.json();
+  if (!profile.sub) return json({ error: "google_account_id_missing" }, 502);
+  const now2 = Math.floor(Date.now() / 1000);
+  await env.DB.prepare(`INSERT INTO google_connections (id, user_id, refresh_token_ciphertext, token_key_version, scopes, connected_at, updated_at)
+    VALUES (?, ?, ?, 'v1', ?, ?, ?)
+    ON CONFLICT(user_id) DO UPDATE SET refresh_token_ciphertext=excluded.refresh_token_ciphertext,
+    scopes=excluded.scopes, updated_at=excluded.updated_at`)
+    .bind(crypto.randomUUID(), profile.sub, await encrypt(tokens.refresh_token, env), SCOPES.join(" "), now2, now2).run();
+  const exchangeCode = randomToken();
+  await env.DB.prepare("INSERT INTO oauth_exchange_codes (code_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
+    .bind(await sha256(exchangeCode), profile.sub, now2 + 120, now2).run();
+  return Response.redirect(`${FRONTEND_CALLBACK}#google_oauth_code=${encodeURIComponent(exchangeCode)}`, 302);
+}
+async function exchangeOAuthCode(request, env, headers) {
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400, headers); }
+  if (typeof body.code !== "string" || body.code.length < 40 || body.code.length > 200) return json({ error: "invalid_exchange_code" }, 400, headers);
+  const hash = await sha256(body.code);
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT user_id FROM oauth_exchange_codes WHERE code_hash = ? AND expires_at > ?")
+    .bind(hash, now).first();
+  if (!row) return json({ error: "exchange_code_invalid_or_expired" }, 400, headers);
+  await env.DB.prepare("DELETE FROM oauth_exchange_codes WHERE code_hash = ?").bind(hash).run();
+  const session = await saveSession(env.DB, row.user_id);
+  return json({ ok: true, session_token: session, expires_in: 3600 }, 200, headers);
+}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+    const allowedOrigin = origin && ALLOWED_ORIGINS.has(origin) ? origin : null;
+    if (origin && !allowedOrigin) return json({ error: "origin_not_allowed" }, 403);
+    if (request.method === "OPTIONS") {
+      if (!allowedOrigin) return json({ error: "origin_required" }, 403);
+      return new Response(null, { status: 204, headers: corsHeaders(allowedOrigin) });
+    }
+    const headers = allowedOrigin ? corsHeaders(allowedOrigin) : {};
+    try {
+      if (url.pathname === "/health" && request.method === "GET") {
+        let database = "unavailable";
+        if (env.DB) { try { await env.DB.prepare("SELECT 1 AS ok").first(); database = "connected"; } catch { database = "error"; } }
+        return json({ ok: database === "connected", service: "geo-viet-api", database }, database === "connected" ? 200 : 503, headers);
+      }
+      if (url.pathname === "/" && request.method === "GET") return json({ service: "geo-viet-api", message: "GEO Viet API is running. See /health." }, 200, headers);
+      if (url.pathname === "/auth/google/start" && request.method === "GET") return startGoogleOAuth(env);
+      if (url.pathname === "/auth/google/callback" && request.method === "GET") {
+        if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);
+        return googleCallback(request, env);
+      }
+      if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
+      if (url.pathname === "/auth/session" && request.method === "GET") {
+        const userId = await authenticate(request, env);
+        return userId ? json({ ok: true, connected: true }, 200, headers) : json({ error: "unauthorized" }, 401, headers);
+      }
+      return json({ error: "not_found" }, 404, headers);
+    } catch (error) {
+      return json({ error: error.message === "encryption_not_configured" || error.message === "invalid_encryption_key" ? error.message : "internal_error" }, 500, headers);
+    }
+  },
+};
