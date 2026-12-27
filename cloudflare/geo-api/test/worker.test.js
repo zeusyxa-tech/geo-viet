@@ -5,8 +5,9 @@ import worker from "../src/index.js";
 const env = {
   DB: {
     prepare(sql) {
-      assert.equal(sql, "SELECT 1 AS ok");
-      return { first: async () => ({ ok: 1 }) };
+      if (sql === "SELECT 1 AS ok") return { first: async () => ({ ok: 1 }) };
+      if (sql.includes("SELECT user_id FROM api_sessions")) return { bind: () => ({ first: async () => null }) };
+      throw new Error("Unexpected SQL: " + sql);
     },
   },
 };
@@ -14,11 +15,7 @@ const env = {
 test("health reports service and database status", async () => {
   const response = await worker.fetch(new Request("https://api.example/health"), env);
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {
-    ok: true,
-    service: "geo-viet-api",
-    database: "connected",
-  });
+  assert.deepEqual(await response.json(), { ok: true, service: "geo-viet-api", database: "connected" });
 });
 
 test("allows CORS only for the production GitHub Pages origin", async () => {
@@ -38,13 +35,33 @@ test("rejects unapproved browser origins", async () => {
 });
 
 test("rejects preflight requests without an approved origin", async () => {
-  const response = await worker.fetch(new Request("https://api.example/anything", {
-    method: "OPTIONS",
-  }), env);
+  const response = await worker.fetch(new Request("https://api.example/anything", { method: "OPTIONS" }), env);
   assert.equal(response.status, 403);
 });
 
-test("returns a not-found response for unimplemented routes", async () => {
+test("returns not found for unimplemented routes", async () => {
   const response = await worker.fetch(new Request("https://api.example/api/gsc/summary"), env);
   assert.equal(response.status, 404);
+});
+
+test("does not start OAuth until secrets and callback are configured", async () => {
+  const response = await worker.fetch(new Request("https://api.example/auth/google/start"), env);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "oauth_not_configured" });
+});
+
+test("protects session status endpoint", async () => {
+  const response = await worker.fetch(new Request("https://api.example/auth/session"), env);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "unauthorized" });
+});
+
+test("OAuth exchange response includes credentialed CORS headers", async () => {
+  const response = await worker.fetch(new Request("https://api.example/auth/google/exchange", {
+    method: "POST",
+    headers: { Origin: "https://zeusyxa-tech.github.io", "content-type": "application/json" },
+    body: JSON.stringify({ code: "x".repeat(48) }),
+  }), env);
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://zeusyxa-tech.github.io");
+  assert.equal(response.status, 400);
 });
