@@ -130,18 +130,18 @@ async function googleCallback(request, env) {
     .bind(await sha256(exchangeCode), profile.sub, now2 + 120, now2).run();
   return Response.redirect(`${FRONTEND_CALLBACK}#google_oauth_code=${encodeURIComponent(exchangeCode)}`, 302);
 }
-async function exchangeOAuthCode(request, env) {
+async function exchangeOAuthCode(request, env, headers) {
   let body;
-  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-  if (typeof body.code !== "string" || body.code.length < 40 || body.code.length > 200) return json({ error: "invalid_exchange_code" }, 400);
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400, headers); }
+  if (typeof body.code !== "string" || body.code.length < 40 || body.code.length > 200) return json({ error: "invalid_exchange_code" }, 400, headers);
   const hash = await sha256(body.code);
   const now = Math.floor(Date.now() / 1000);
   const row = await env.DB.prepare("SELECT user_id FROM oauth_exchange_codes WHERE code_hash = ? AND expires_at > ?")
     .bind(hash, now).first();
-  if (!row) return json({ error: "exchange_code_invalid_or_expired" }, 400);
+  if (!row) return json({ error: "exchange_code_invalid_or_expired" }, 400, headers);
   await env.DB.prepare("DELETE FROM oauth_exchange_codes WHERE code_hash = ?").bind(hash).run();
   const session = await saveSession(env.DB, row.user_id);
-  return json({ ok: true, session_token: session, expires_in: 3600 });
+  return json({ ok: true, session_token: session, expires_in: 3600 }, 200, headers);
 }
 export default {
   async fetch(request, env) {
@@ -162,8 +162,8 @@ export default {
       }
       if (url.pathname === "/" && request.method === "GET") return json({ service: "geo-viet-api", message: "GEO Viet API is running. See /health." }, 200, headers);
       if (url.pathname === "/auth/google/start" && request.method === "GET") return startGoogleOAuth(env);
-      if (url.pathname === "/auth/google/callback" && request.method === "GET") return googleCallback(request, env);
-      if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env);
+      if (url.pathname === "/auth/google/callback" && request.method === "GET") {\n        if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);\n        return googleCallback(request, env);\n      }
+      if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
       if (url.pathname === "/auth/session" && request.method === "GET") {
         const userId = await authenticate(request, env);
         return userId ? json({ ok: true, connected: true }, 200, headers) : json({ error: "unauthorized" }, 401, headers);
