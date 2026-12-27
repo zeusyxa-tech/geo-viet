@@ -6,7 +6,7 @@ const env = {
   DB: {
     prepare(sql) {
       if (sql === "SELECT 1 AS ok") return { first: async () => ({ ok: 1 }) };
-      if (sql.includes("SELECT user_id FROM api_sessions")) return { bind: () => ({ first: async () => null }) };
+      if (sql.includes("SELECT user_id FROM api_sessions") || sql.includes("SELECT user_id FROM oauth_exchange_codes")) return { bind: () => ({ first: async () => null }) };
       throw new Error("Unexpected SQL: " + sql);
     },
   },
