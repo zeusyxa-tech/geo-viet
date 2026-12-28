@@ -28,7 +28,12 @@ function corsHeaders(origin) {
 }
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
   .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-const fromB64 = (value) => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+export function fromB64(value) {
+  // Stored ciphertext uses unpadded Base64URL, not standard Base64.
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+}
 async function sha256(value) {
   return b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
 }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/index.js";
+import worker, { fromB64 } from "../src/index.js";
 
 const env = {
   DB: {
@@ -64,4 +64,10 @@ test("OAuth exchange response includes credentialed CORS headers", async () => {
   }), env);
   assert.equal(response.headers.get("access-control-allow-origin"), "https://zeusyxa-tech.github.io");
   assert.equal(response.status, 400);
+});
+
+
+test("decodes unpadded Base64URL values", () => {
+  // 0xfb 0xff encodes as -_8 in unpadded Base64URL.
+  assert.deepEqual([...fromB64("-_8")], [0xfb, 0xff]);
 });
