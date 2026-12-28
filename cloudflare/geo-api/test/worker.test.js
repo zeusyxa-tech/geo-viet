@@ -71,3 +71,19 @@ test("decodes unpadded Base64URL values", () => {
   // 0xfb 0xff encodes as -_8 in unpadded Base64URL.
   assert.deepEqual([...fromB64("-_8")], [0xfb, 0xff]);
 });
+
+test("protects Google Search Console report endpoint", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/gsc/performance?siteUrl=https%3A%2F%2Fexample.com%2F", {
+    headers: { Authorization: "Bearer " + "x".repeat(48) },
+  }), env);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "unauthorized" });
+});
+
+test("protects Google Analytics 4 report endpoint", async () => {
+  const response = await worker.fetch(new Request("https://api.example/api/ga4/report?propertyId=123456789", {
+    headers: { Authorization: "Bearer " + "x".repeat(48) },
+  }), env);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { error: "unauthorized" });
+});
