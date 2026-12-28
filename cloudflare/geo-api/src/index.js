@@ -135,6 +135,93 @@ async function googleCallback(request, env) {
     .bind(await sha256(exchangeCode), profile.sub, now2 + 120, now2).run();
   return Response.redirect(`${FRONTEND_CALLBACK}#google_oauth_code=${encodeURIComponent(exchangeCode)}`, 302);
 }
+
+async function getGoogleAccessToken(env, userId) {
+  const connection = await env.DB.prepare(
+    "SELECT refresh_token_ciphertext FROM google_connections WHERE user_id = ?"
+  ).bind(userId).first();
+  if (!connection?.refresh_token_ciphertext) throw new Error("google_not_connected");
+  const refreshToken = await decrypt(connection.refresh_token_ciphertext, env);
+  const response = await fetch(GOOGLE_TOKEN, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      refresh_token: refreshToken,
+      grant_type: "refresh_token",
+    }),
+  });
+  if (!response.ok) {
+    // Do not expose Google's response body or token-related details to the browser.
+    throw new Error(response.status === 400 || response.status === 401
+      ? "google_reauthorization_required" : "google_token_refresh_failed");
+  }
+  const tokens = await response.json();
+  if (!tokens.access_token) throw new Error("google_access_token_missing");
+  return tokens.access_token;
+}
+
+function validDate(value) {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+function reportDates(url) {
+  const startDate = url.searchParams.get("startDate") || "28daysAgo";
+  const endDate = url.searchParams.get("endDate") || "yesterday";
+  const relative = (value) => /^(today|yesterday|\\d+daysAgo)$/.test(value);
+  if (!(validDate(startDate) || relative(startDate)) || !(validDate(endDate) || relative(endDate))) {
+    return null;
+  }
+  return { startDate, endDate };
+}
+async function googleApiJson(url, accessToken, body) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}`, "content-type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) throw new Error("google_api_access_denied");
+    if (response.status === 400) throw new Error("google_api_invalid_request");
+    throw new Error("google_api_unavailable");
+  }
+  return response.json();
+}
+async function googleDataRoute(request, env, headers, kind) {
+  const userId = await authenticate(request, env);
+  if (!userId) return json({ error: "unauthorized" }, 401, headers);
+  const url = new URL(request.url);
+  const dates = reportDates(url);
+  if (!dates) return json({ error: "invalid_date_range" }, 400, headers);
+  const accessToken = await getGoogleAccessToken(env, userId);
+  if (kind === "gsc") {
+    const siteUrl = url.searchParams.get("siteUrl") || "";
+    if (!siteUrl || siteUrl.length > 2048 || !/^(https:\\/\\/|sc-domain:)[^\\s]+$/.test(siteUrl)) {
+      return json({ error: "invalid_site_url" }, 400, headers);
+    }
+    const endpoint = "https://www.googleapis.com/webmasters/v3/sites/" +
+      encodeURIComponent(siteUrl) + "/searchAnalytics/query";
+    const data = await googleApiJson(endpoint, accessToken, {
+      startDate: dates.startDate, endDate: dates.endDate,
+      dimensions: ["query"], rowLimit: 25, type: "web",
+    });
+    return json({ ok: true, source: "google_search_console", ...dates, rows: data.rows || [] }, 200, headers);
+  }
+  const propertyId = url.searchParams.get("propertyId") || "";
+  if (!/^\\d{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
+  const endpoint = "https://analyticsdata.googleapis.com/v1beta/properties/" +
+    propertyId + ":runReport";
+  const data = await googleApiJson(endpoint, accessToken, {
+    dateRanges: [{ startDate: dates.startDate, endDate: dates.endDate }],
+    dimensions: [{ name: "sessionSourceMedium" }],
+    metrics: [{ name: "sessions" }, { name: "totalUsers" }, { name: "screenPageViews" }],
+    limit: "25",
+  });
+  return json({ ok: true, source: "google_analytics_4", ...dates, rows: data.rows || [], totals: data.totals || [] }, 200, headers);
+}
+
 async function exchangeOAuthCode(request, env, headers) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400, headers); }
@@ -172,6 +259,8 @@ export default {
         return await googleCallback(request, env);
       }
       if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
+      if (url.pathname === "/api/gsc/performance" && request.method === "GET") return await googleDataRoute(request, env, headers, "gsc");
+      if (url.pathname === "/api/ga4/report" && request.method === "GET") return await googleDataRoute(request, env, headers, "ga4");
       if (url.pathname === "/auth/session" && request.method === "GET") {
         const userId = await authenticate(request, env);
         return userId ? json({ ok: true, connected: true }, 200, headers) : json({ error: "unauthorized" }, 401, headers);
