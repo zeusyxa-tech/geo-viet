@@ -1,10 +1,13 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'geo-viet-growth-dashboard-v1';
+  const API_BASE = 'https://geo-viet-api.tranducanh-quanta.workers.dev';
   const $ = (id) => document.getElementById(id);
   const number = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
   const format = (value) => new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN').format(value);
+  const isEnglish = document.documentElement.lang === 'en';
   let rows = [];
+  let sessionToken = null;
 
   function parseCsv(text) {
     const matrix = [];
@@ -57,12 +60,12 @@
     const entries = Object.entries(bySource).sort((a,b) => b[1]-a[1]);
     $('sourceBreakdown').textContent = entries.length
       ? entries.map(([name, count]) => name + ': ' + format(count)).join(' · ')
-      : (document.documentElement.lang === 'en' ? 'No citation counts in imported data.' : 'Chưa có số citation trong dữ liệu đã nhập.');
+      : (isEnglish ? 'No citation counts in imported data.' : 'Chưa có số citation trong dữ liệu đã nhập.');
   }
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); }
-    catch { $('importStatus').textContent = 'Không thể lưu dữ liệu trong trình duyệt này.'; }
+    catch { $('importStatus').textContent = isEnglish ? 'Could not save data in this browser.' : 'Không thể lưu dữ liệu trong trình duyệt này.'; }
   }
 
   async function checkTechnical() {
@@ -78,7 +81,7 @@
       $('robotsDetail').textContent = 'HTTP ' + robots.value.status;
     } else {
       $('robotsStatus').innerHTML = '<span class="status warn">Error</span>';
-      $('robotsDetail').textContent = 'Không tải được robots.txt';
+      $('robotsDetail').textContent = isEnglish ? 'Could not load robots.txt' : 'Không tải được robots.txt';
     }
     if (sitemap.status === 'fulfilled' && sitemap.value.ok) {
       const xml = await sitemap.value.text();
@@ -89,7 +92,7 @@
       $('urlCount').textContent = format(urls.length);
     } else {
       $('sitemapStatus').innerHTML = '<span class="status warn">Error</span>';
-      $('sitemapDetail').textContent = 'Không tải được sitemap.xml';
+      $('sitemapDetail').textContent = isEnglish ? 'Could not load sitemap.xml' : 'Không tải được sitemap.xml';
       $('urlCount').textContent = '—';
     }
     const bots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'PerplexityBot'];
@@ -102,13 +105,87 @@
     $('botChecks').innerHTML = checks.map(x => '<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)"><span>' + x.bot + '</span><span class="status ' + (x.allowed ? 'ok' : 'warn') + '">' + (x.allowed ? 'Allow rule' : 'Review rule') + '</span></div>').join('');
   }
 
+  function setupAuthPanel() {
+    const panel = document.createElement('section');
+    panel.className = 'dash-panel';
+    panel.id = 'googleConnection';
+    panel.innerHTML = isEnglish
+      ? '<h2>Google data connection</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Google account is not connected in this tab.</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Connect Google account</a><p class="dash-small">The session token is kept in memory for this tab only. Reconnect after a page reload or when the session expires.</p>'
+      : '<h2>Kết nối dữ liệu Google</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Chưa kết nối tài khoản Google trong tab này.</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Kết nối tài khoản Google</a><p class="dash-small">Phiên đăng nhập chỉ được giữ trong bộ nhớ của tab hiện tại. Cần kết nối lại sau khi tải lại trang hoặc khi phiên hết hạn.</p>';
+    const dashboard = document.querySelector('.dashboard');
+    dashboard.insertBefore(panel, dashboard.children[1] || null);
+    return panel;
+  }
+
+  const authPanel = setupAuthPanel();
+  const authStatus = $('googleAuthStatus');
+  const connectLink = $('googleConnect');
+
+  function setAuthStatus(message, connected = false) {
+    authStatus.textContent = message;
+    connectLink.textContent = connected
+      ? (isEnglish ? 'Reconnect Google account' : 'Kết nối lại tài khoản Google')
+      : (isEnglish ? 'Connect Google account' : 'Kết nối tài khoản Google');
+    authPanel.dataset.connected = connected ? 'true' : 'false';
+  }
+
+  async function verifySession(token) {
+    const response = await fetch(API_BASE + '/auth/session', {
+      method: 'GET',
+      headers: { Authorization: 'Bearer ' + token },
+      cache: 'no-store'
+    });
+    if (!response.ok) throw new Error(response.status === 401 ? 'session_invalid' : 'session_check_failed');
+    const result = await response.json();
+    if (!result.ok || !result.connected) throw new Error('session_invalid');
+    return true;
+  }
+
+  async function completeGoogleOAuth() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const code = params.get('google_oauth_code');
+    if (!code) return;
+    // Remove the one-time code from the address bar before making any request.
+    history.replaceState(null, '', location.pathname + location.search);
+    connectLink.setAttribute('aria-disabled', 'true');
+    connectLink.style.pointerEvents = 'none';
+    setAuthStatus(isEnglish ? 'Completing Google sign-in…' : 'Đang hoàn tất đăng nhập Google…');
+    try {
+      const response = await fetch(API_BASE + '/auth/google/exchange', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code }),
+        cache: 'no-store'
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.session_token) {
+        const detail = result.error || 'exchange_failed';
+        throw new Error(detail);
+      }
+      sessionToken = result.session_token;
+      await verifySession(sessionToken);
+      setAuthStatus(isEnglish
+        ? 'Google account connected. The session is active in this tab.'
+        : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);
+    } catch (error) {
+      sessionToken = null;
+      const expired = /expired|invalid|exchange_code/.test(error.message);
+      setAuthStatus(isEnglish
+        ? (expired ? 'The sign-in code expired or was already used. Connect again.' : 'Google sign-in could not be completed: ' + error.message)
+        : (expired ? 'Mã đăng nhập đã hết hạn hoặc đã được sử dụng. Hãy kết nối lại.' : 'Chưa thể hoàn tất đăng nhập Google: ' + error.message));
+    } finally {
+      connectLink.removeAttribute('aria-disabled');
+      connectLink.style.pointerEvents = '';
+    }
+  }
+
   $('loadCsv').addEventListener('click', async () => {
     const file = $('csvFile').files[0];
-    if (!file) { $('importStatus').textContent = 'Chọn file CSV trước.'; return; }
+    if (!file) { $('importStatus').textContent = isEnglish ? 'Choose a CSV file first.' : 'Chọn file CSV trước.'; return; }
     try {
       const imported = parseCsv(await file.text());
       rows = imported; save(); renderMetrics();
-      $('importStatus').textContent = 'Đã nhập ' + format(rows.length) + ' dòng. Dữ liệu được lưu cục bộ.';
+      $('importStatus').textContent = (isEnglish ? 'Imported ' : 'Đã nhập ') + format(rows.length) + (isEnglish ? ' rows. Data is stored locally.' : ' dòng. Dữ liệu được lưu cục bộ.');
     } catch (error) { $('importStatus').textContent = 'CSV error: ' + error.message; }
   });
   $('template').addEventListener('click', () => {
@@ -119,11 +196,13 @@
   });
   $('clearData').addEventListener('click', () => {
     rows = []; localStorage.removeItem(STORAGE_KEY); renderMetrics();
-    $('importStatus').textContent = 'Đã xóa dữ liệu đã nhập.';
+    $('importStatus').textContent = isEnglish ? 'Imported data cleared.' : 'Đã xóa dữ liệu đã nhập.';
   });
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     if (Array.isArray(saved)) rows = saved.filter(r => r && typeof r.source === 'string' && typeof r.date === 'string');
   } catch { rows = []; }
-  renderMetrics(); checkTechnical();
+  renderMetrics();
+  checkTechnical();
+  completeGoogleOAuth();
 })();
