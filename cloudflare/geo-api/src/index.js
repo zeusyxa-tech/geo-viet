@@ -163,14 +163,14 @@ async function getGoogleAccessToken(env, userId) {
 }
 
 function validDate(value) {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00Z");
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 function reportDates(url) {
   const startDate = url.searchParams.get("startDate") || "28daysAgo";
   const endDate = url.searchParams.get("endDate") || "yesterday";
-  const relative = (value) => /^(today|yesterday|\d+daysAgo)$/.test(value);
+  const relative = (value) => /^(today|yesterday|[0-9]+daysAgo)$/.test(value);
   if (!(validDate(startDate) || relative(startDate)) || !(validDate(endDate) || relative(endDate))) {
     return null;
   }
@@ -210,7 +210,7 @@ async function googleDataRoute(request, env, headers, kind) {
     return json({ ok: true, source: "google_search_console", ...dates, rows: data.rows || [] }, 200, headers);
   }
   const propertyId = url.searchParams.get("propertyId") || "";
-  if (!/^\d{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
+  if (!/^[0-9]{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
   const accessToken = await getGoogleAccessToken(env, userId);
   const endpoint = "https://analyticsdata.googleapis.com/v1beta/properties/" +
     propertyId + ":runReport";
