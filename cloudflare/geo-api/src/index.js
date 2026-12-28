@@ -28,7 +28,7 @@ function corsHeaders(origin) {
 }
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)))
   .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-function fromB64(value) {
+export function fromB64(value) {
   // Stored ciphertext uses unpadded Base64URL, not standard Base64.
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
