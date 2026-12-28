@@ -269,7 +269,19 @@ export default {
       return json({ error: "not_found" }, 404, headers);
     } catch (error) {
       console.error("geo-viet-api request failed", error);
-      return json({ error: error.message === "encryption_not_configured" || error.message === "invalid_encryption_key" ? error.message : "internal_error" }, 500, headers);
+      const safeStatuses = {
+        google_not_connected: 409,
+        google_reauthorization_required: 401,
+        google_token_refresh_failed: 502,
+        google_access_token_missing: 502,
+        google_api_access_denied: 403,
+        google_api_invalid_request: 400,
+        google_api_unavailable: 502,
+      };
+      const safeError = error.message === "encryption_not_configured" || error.message === "invalid_encryption_key"
+        ? error.message
+        : (Object.hasOwn(safeStatuses, error.message) ? error.message : "internal_error");
+      return json({ error: safeError }, safeStatuses[error.message] || 500, headers);
     }
   },
 };
