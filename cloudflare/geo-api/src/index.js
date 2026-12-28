@@ -161,10 +161,10 @@ export default {
         return json({ ok: database === "connected", service: "geo-viet-api", database }, database === "connected" ? 200 : 503, headers);
       }
       if (url.pathname === "/" && request.method === "GET") return json({ service: "geo-viet-api", message: "GEO Viet API is running. See /health." }, 200, headers);
-      if (url.pathname === "/auth/google/start" && request.method === "GET") return startGoogleOAuth(env);
+      if (url.pathname === "/auth/google/start" && request.method === "GET") return await startGoogleOAuth(env);
       if (url.pathname === "/auth/google/callback" && request.method === "GET") {
         if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);
-        return googleCallback(request, env);
+        return await googleCallback(request, env);
       }
       if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
       if (url.pathname === "/auth/session" && request.method === "GET") {
@@ -173,6 +173,7 @@ export default {
       }
       return json({ error: "not_found" }, 404, headers);
     } catch (error) {
+      console.error("geo-viet-api request failed", error);
       return json({ error: error.message === "encryption_not_configured" || error.message === "invalid_encryption_key" ? error.message : "internal_error" }, 500, headers);
     }
   },
