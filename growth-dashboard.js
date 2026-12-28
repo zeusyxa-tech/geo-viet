@@ -2,6 +2,7 @@
   'use strict';
   const STORAGE_KEY = 'geo-viet-growth-dashboard-v1';
   const API_BASE = 'https://geo-viet-api.tranducanh-quanta.workers.dev';
+  const AUTH_SESSION_KEY = 'geo-viet-google-session-v1';
   const $ = (id) => document.getElementById(id);
   const number = (value) => Number.isFinite(Number(value)) ? Number(value) : 0;
   const format = (value) => new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN').format(value);
@@ -110,8 +111,8 @@
     panel.className = 'dash-panel';
     panel.id = 'googleConnection';
     panel.innerHTML = isEnglish
-      ? '<h2>Google data connection</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Google account is not connected in this tab.</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Connect Google account</a><p class="dash-small">The session token is kept in memory for this tab only. Reconnect after a page reload or when the session expires.</p>'
-      : '<h2>Kết nối dữ liệu Google</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Chưa kết nối tài khoản Google trong tab này.</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Kết nối tài khoản Google</a><p class="dash-small">Phiên đăng nhập chỉ được giữ trong bộ nhớ của tab hiện tại. Cần kết nối lại sau khi tải lại trang hoặc khi phiên hết hạn.</p>';
+      ? '<h2>Google data connection</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Checking Google session…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Connect Google account</a><p class="dash-small">The session is kept in this tab and survives page reloads. It is cleared when the tab session ends or the server session expires.</p>'
+      : '<h2>Kết nối dữ liệu Google</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Đang kiểm tra phiên Google…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Kết nối tài khoản Google</a><p class="dash-small">Phiên đăng nhập được giữ trong tab và vẫn tồn tại khi F5. Phiên sẽ bị xóa khi đóng phiên tab hoặc khi phiên phía máy chủ hết hạn.</p>';
     const dashboard = document.querySelector('.dashboard');
     dashboard.insertBefore(panel, dashboard.children[1] || null);
     return panel;
@@ -141,6 +142,28 @@
     return true;
   }
 
+  async function restoreGoogleSession() {
+    let savedToken = null;
+    try { savedToken = sessionStorage.getItem(AUTH_SESSION_KEY); } catch { /* Storage may be unavailable. */ }
+    if (!savedToken) {
+      setAuthStatus(isEnglish ? 'Google account is not connected. Connect to continue.' : 'Chưa kết nối tài khoản Google. Hãy kết nối để tiếp tục.');
+      return;
+    }
+    sessionToken = savedToken;
+    try {
+      await verifySession(sessionToken);
+      setAuthStatus(isEnglish
+        ? 'Google account connected. The session was restored in this tab.'
+        : 'Đã khôi phục kết nối Google thành công trong tab này.', true);
+    } catch {
+      sessionToken = null;
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
+      setAuthStatus(isEnglish
+        ? 'The saved session has expired. Connect Google again.'
+        : 'Phiên đăng nhập đã hết hạn. Hãy kết nối Google lại.');
+    }
+  }
+
   async function completeGoogleOAuth() {
     const params = new URLSearchParams(location.hash.slice(1));
     const code = params.get('google_oauth_code');
@@ -164,11 +187,13 @@
       }
       sessionToken = result.session_token;
       await verifySession(sessionToken);
+      try { sessionStorage.setItem(AUTH_SESSION_KEY, sessionToken); } catch { /* Keep the in-memory session if storage is unavailable. */ }
       setAuthStatus(isEnglish
         ? 'Google account connected. The session is active in this tab.'
         : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);
     } catch (error) {
       sessionToken = null;
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
       const expired = /expired|invalid|exchange_code/.test(error.message);
       setAuthStatus(isEnglish
         ? (expired ? 'The sign-in code expired or was already used. Connect again.' : 'Google sign-in could not be completed: ' + error.message)
@@ -204,5 +229,7 @@
   } catch { rows = []; }
   renderMetrics();
   checkTechnical();
-  completeGoogleOAuth();
+  const oauthCodePresent = new URLSearchParams(location.hash.slice(1)).has('google_oauth_code');
+  if (oauthCodePresent) completeGoogleOAuth();
+  else restoreGoogleSession();
 })();
