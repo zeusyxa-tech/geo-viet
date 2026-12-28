@@ -197,7 +197,7 @@ async function googleDataRoute(request, env, headers, kind) {
   if (!dates) return json({ error: "invalid_date_range" }, 400, headers);
   if (kind === "gsc") {
     const siteUrl = url.searchParams.get("siteUrl") || "";
-    if (!siteUrl || siteUrl.length > 2048 || !/^(https:\\/\\/|sc-domain:)[^\s]+$/.test(siteUrl)) {
+    if (!siteUrl || siteUrl.length > 2048 || !(siteUrl.startsWith("https://") || siteUrl.startsWith("sc-domain:")) || /\s/.test(siteUrl)) {
       return json({ error: "invalid_site_url" }, 400, headers);
     }
     const accessToken = await getGoogleAccessToken(env, userId);
