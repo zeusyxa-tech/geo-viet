@@ -195,12 +195,12 @@ async function googleDataRoute(request, env, headers, kind) {
   const url = new URL(request.url);
   const dates = reportDates(url);
   if (!dates) return json({ error: "invalid_date_range" }, 400, headers);
-  const accessToken = await getGoogleAccessToken(env, userId);
   if (kind === "gsc") {
     const siteUrl = url.searchParams.get("siteUrl") || "";
     if (!siteUrl || siteUrl.length > 2048 || !/^(https:\\/\\/|sc-domain:)[^\\s]+$/.test(siteUrl)) {
       return json({ error: "invalid_site_url" }, 400, headers);
     }
+    const accessToken = await getGoogleAccessToken(env, userId);
     const endpoint = "https://www.googleapis.com/webmasters/v3/sites/" +
       encodeURIComponent(siteUrl) + "/searchAnalytics/query";
     const data = await googleApiJson(endpoint, accessToken, {
@@ -211,6 +211,7 @@ async function googleDataRoute(request, env, headers, kind) {
   }
   const propertyId = url.searchParams.get("propertyId") || "";
   if (!/^\\d{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
+  const accessToken = await getGoogleAccessToken(env, userId);
   const endpoint = "https://analyticsdata.googleapis.com/v1beta/properties/" +
     propertyId + ":runReport";
   const data = await googleApiJson(endpoint, accessToken, {
