@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { fromB64, toSearchConsoleDate } from "../src/index.js";
+import worker, { fromB64, toSearchConsoleDate, isAllowedGoogleProfile } from "../src/index.js";
 
 const env = {
   DB: {
     prepare(sql) {
       if (sql === "SELECT 1 AS ok") return { first: async () => ({ ok: 1 }) };
-      if (sql.includes("SELECT user_id FROM api_sessions") || sql.includes("SELECT user_id FROM oauth_exchange_codes")) return { bind: () => ({ first: async () => null }) };
+      if (sql.includes("SELECT user_id FROM api_sessions") || sql.includes("DELETE FROM oauth_exchange_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id")) return { bind: () => ({ first: async () => null }) };
       throw new Error("Unexpected SQL: " + sql);
     },
   },
@@ -95,4 +95,16 @@ test("converts relative dates to Search Console Pacific calendar dates", () => {
   assert.equal(toSearchConsoleDate("yesterday", now), "2026-12-28");
   assert.equal(toSearchConsoleDate("28daysAgo", now), "2026-12-01");
   assert.equal(toSearchConsoleDate("2026-12-15", now), "2026-12-15");
+});
+
+test("Google OAuth allowlist rejects missing configuration", () => {
+  assert.equal(isAllowedGoogleProfile({ sub: "123", email: "owner@example.com", email_verified: true }, ""), false);
+  assert.equal(isAllowedGoogleProfile({ sub: "123" }, undefined), false);
+});
+
+test("Google OAuth allowlist accepts only verified matching email or exact subject", () => {
+  assert.equal(isAllowedGoogleProfile({ sub: "123", email: "OWNER@example.com", email_verified: true }, "owner@example.com"), true);
+  assert.equal(isAllowedGoogleProfile({ sub: "123", email: "owner@example.com", email_verified: false }, "owner@example.com"), false);
+  assert.equal(isAllowedGoogleProfile({ sub: "123", email: "other@example.com", email_verified: true }, "owner@example.com"), false);
+  assert.equal(isAllowedGoogleProfile({ sub: "123", email: "other@example.com" }, "123"), true);
 });
