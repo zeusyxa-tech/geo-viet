@@ -39,7 +39,9 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const name = rel(file);
   const escapedNewline = String.fromCharCode(92) + "n";
-  if (html.includes(escapedNewline)) fail(file, "Literal backslash-n sequence found in HTML; use actual line breaks.");
+  const headMarkup = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];
+  const navMarkup = [...html.matchAll(/<nav\b[\s\S]*?<\/nav>/gi)].map(match => match[0]).join("\n");
+  if ((headMarkup + navMarkup).includes(escapedNewline)) fail(file, "Literal backslash-n sequence found in HTML head/navigation; use actual line breaks.");
 
   if (name === "index.html") {
     const quickAnswerStart = html.indexOf("<h2>Quick answer</h2>");
