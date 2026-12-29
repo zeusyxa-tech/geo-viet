@@ -209,7 +209,8 @@
       await verifySession(sessionToken);
       setAuthStatus(isEnglish
         ? 'Google account connected. The session was restored in this tab.'
-        : 'Đã khôi phục kết nối Google thành công trong tab này.', true);\n      loadGoogleReports();
+        : 'Đã khôi phục kết nối Google thành công trong tab này.', true);
+      loadGoogleReports();
     } catch {
       sessionToken = null;
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
@@ -245,7 +246,8 @@
       try { sessionStorage.setItem(AUTH_SESSION_KEY, sessionToken); } catch { /* Keep the in-memory session if storage is unavailable. */ }
       setAuthStatus(isEnglish
         ? 'Google account connected. The session is active in this tab.'
-        : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);\n      loadGoogleReports();
+        : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);
+      loadGoogleReports();
     } catch (error) {
       sessionToken = null;
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
