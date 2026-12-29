@@ -40,8 +40,8 @@ for (const file of htmlFiles) {
   const name = rel(file);
 
   if (name !== "404.html") {
-    const ga4ConfigCount = [...html.matchAll(/gtag\\(\\s*["']config["']\\s*,\\s*["']G-KJ9N4F729R["']\\s*\\)/g)].length;
-    const ga4LoaderCount = [...html.matchAll(/<script\\b[^>]*src=["']https:\\/\\/www\\.googletagmanager\\.com\\/gtag\\/js\\?id=G-KJ9N4F729R["'][^>]*>/gi)].length;
+    const ga4ConfigCount = [...html.matchAll(/gtag\(\s*["']config["']\s*,\s*["']G-KJ9N4F729R["']\s*\)/g)].length;
+    const ga4LoaderCount = [...html.matchAll(/<script\b[^>]*src=["']https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-KJ9N4F729R["'][^>]*>/gi)].length;
     if (ga4ConfigCount !== 1) fail(file, "Expected exactly one GA4 config for G-KJ9N4F729R; found " + ga4ConfigCount + ".");
     if (ga4LoaderCount !== 1) fail(file, "Expected exactly one GA4 loader for G-KJ9N4F729R; found " + ga4LoaderCount + ".");
   }
