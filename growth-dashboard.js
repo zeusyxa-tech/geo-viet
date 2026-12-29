@@ -126,7 +126,7 @@
     panel.className = 'dash-panel';
     panel.id = 'googleReports';
     panel.innerHTML = isEnglish
-      ? '<h2>Live Google reports</h2><p id="googleReportsStatus" class="muted">Connect Google to load reports.</p><div class="dash-grid"><div><div class="dash-label">GA4 sessions · 28 days</div><div class="dash-value" id="ga4Sessions">—</div></div><div><div class="dash-label">GA4 users</div><div class="dash-value" id="ga4Users">—</div></div><div><div class="dash-label">GA4 page views</div><div class="dash-value" id="ga4Views">—</div></div><div><div class="dash-label">GA4 AI referrals</div><div class="dash-value" id="ga4AiSessions">—</div></div><div><div class="dash-label">GSC clicks · top 25 queries</div><div class="dash-value" id="gscClicks">—</div></div><div><div class="dash-label">GSC impressions · top 25 queries</div><div class="dash-value" id="gscImpressions">—</div></div><div><div class="dash-label">GSC CTR · top 25 queries</div><div class="dash-value" id="gscCtr">—</div></div><div><div class="dash-label">GSC position · top 25 queries</div><div class="dash-value" id="gscPosition">—</div></div></div><div id="ga4SourceTable" style="margin-top:16px"></div><div id="ga4SourceTable" style="margin-top:16px"></div><div class="dash-actions" style="margin-top:14px"><button class="btn btn-primary" id="refreshGoogleReports" type="button">Refresh Google reports</button></div><p class="dash-small">GA4 Property: 571854392 · Search Console property: https://zeusyxa-tech.github.io/geo-viet/ · Last 28 days, excluding today.</p>'
+      ? '<h2>Live Google reports</h2><p id="googleReportsStatus" class="muted">Connect Google to load reports.</p><div class="dash-grid"><div><div class="dash-label">GA4 sessions · 28 days</div><div class="dash-value" id="ga4Sessions">—</div></div><div><div class="dash-label">GA4 users</div><div class="dash-value" id="ga4Users">—</div></div><div><div class="dash-label">GA4 page views</div><div class="dash-value" id="ga4Views">—</div></div><div><div class="dash-label">GA4 AI referrals</div><div class="dash-value" id="ga4AiSessions">—</div></div><div><div class="dash-label">GSC clicks · top 25 queries</div><div class="dash-value" id="gscClicks">—</div></div><div><div class="dash-label">GSC impressions · top 25 queries</div><div class="dash-value" id="gscImpressions">—</div></div><div><div class="dash-label">GSC CTR · top 25 queries</div><div class="dash-value" id="gscCtr">—</div></div><div><div class="dash-label">GSC position · top 25 queries</div><div class="dash-value" id="gscPosition">—</div></div></div><div id="ga4SourceTable" style="margin-top:16px"></div><div class="dash-actions" style="margin-top:14px"><button class="btn btn-primary" id="refreshGoogleReports" type="button">Refresh Google reports</button></div><p class="dash-small">GA4 Property: 571854392 · Search Console property: https://zeusyxa-tech.github.io/geo-viet/ · Last 28 days, excluding today.</p>'
       : '<h2>Báo cáo Google trực tiếp</h2><p id="googleReportsStatus" class="muted">Hãy kết nối Google để tải báo cáo.</p><div class="dash-grid"><div><div class="dash-label">GA4 sessions · 28 ngày</div><div class="dash-value" id="ga4Sessions">—</div></div><div><div class="dash-label">GA4 người dùng</div><div class="dash-value" id="ga4Users">—</div></div><div><div class="dash-label">GA4 AI referrals</div><div class="dash-value" id="ga4AiSessions">—</div></div><div><div class="dash-label">GSC lượt nhấp · 25 truy vấn đầu</div><div class="dash-value" id="gscClicks">—</div></div><div><div class="dash-label">GSC lượt hiển thị · 25 truy vấn đầu</div><div class="dash-value" id="gscImpressions">—</div></div><div><div class="dash-label">GSC CTR · 25 truy vấn đầu</div><div class="dash-value" id="gscCtr">—</div></div><div><div class="dash-label">GSC vị trí · 25 truy vấn đầu</div><div class="dash-value" id="gscPosition">—</div></div></div><div class="dash-actions" style="margin-top:14px"><button class="btn btn-primary" id="refreshGoogleReports" type="button">Làm mới báo cáo Google</button></div><p class="dash-small">GA4 Property: 571854392 · Search Console: https://zeusyxa-tech.github.io/geo-viet/ · 28 ngày gần nhất, không tính hôm nay.</p>';
     authPanel.insertAdjacentElement('afterend', panel);
     $('refreshGoogleReports').addEventListener('click', loadGoogleReports);
@@ -140,10 +140,10 @@
     const platforms = [
       ['ChatGPT', /chatgpt|openai/], ['Perplexity', /perplexity/],
       ['Gemini', /gemini|bard/], ['Copilot', /copilot|bingchat/],
-      ['Claude', /claude/], ['You.com', /you\\.com|youcom/],
-      ['Phind', /phind/], ['Poe', /poe\\.com|poe/],
-      ['Meta AI', /meta\\.ai|facebook/], ['DeepSeek', /deepseek/],
-      ['Grok', /grok|x\\.com/], ['Mistral', /mistral/]
+      ['Claude', /claude/], ['You.com', /you\.com|youcom/],
+      ['Phind', /phind/], ['Poe', /poe\.com|poe/],
+      ['Meta AI', /meta\.ai|facebook/], ['DeepSeek', /deepseek/],
+      ['Grok', /grok|x\.com/], ['Mistral', /mistral/]
     ];
     const match = platforms.find(([, pattern]) => pattern.test(value));
     return match ? match[0] : '';
@@ -158,7 +158,7 @@
     $('ga4AiSessions').textContent = format(aiRows.reduce((sum, row) => sum + row.sessions, 0));
     const table = $('ga4SourceTable');
     const visible = rows.slice(0, 20);
-    const heading = isEnglish ? 'Traffic sources (GA4 session source / medium)' : 'Nguồn truy cập (GA4 session source / medium)';
+    const heading = isEnglish ? 'Top GA4 traffic sources (source / medium)' : 'Top nguồn truy cập GA4 (source / medium)';
     const note = isEnglish
       ? 'AI referrals are sessions attributed by GA4 to recognizable AI source names. This does not measure AI citations, untagged visits, or every visit influenced by an AI answer.'
       : 'AI referral là phiên được GA4 gán cho tên nguồn AI nhận diện được. Chỉ số này không đo citation, lượt truy cập không có referrer hoặc mọi lượt truy cập chịu ảnh hưởng từ câu trả lời AI.';
