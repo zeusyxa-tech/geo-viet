@@ -276,4 +276,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>\n    <loc>https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html</loc>\n    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html"/>\n    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html"/>\n    <lastmod>2026-12-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n  <url>\n    <loc>https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html"/>\n    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html"/>\n    <lastmod>2026-12-27</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zeusyxa-tech.github.io/geo-viet/en/growth-dashboard.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
