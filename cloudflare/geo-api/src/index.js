@@ -246,14 +246,30 @@ async function googleDataRoute(request, env, headers, kind) {
   const accessToken = await getGoogleAccessToken(env, userId);
   const endpoint = "https://analyticsdata.googleapis.com/v1beta/properties/" +
     propertyId + ":runReport";
-  const data = await googleApiJson(endpoint, accessToken, {
-    dateRanges: [{ startDate: dates.startDate, endDate: dates.endDate }],
-    dimensions: [{ name: "sessionSourceMedium" }],
-    metrics: [{ name: "sessions" }, { name: "totalUsers" }, { name: "screenPageViews" }],
-    metricAggregations: ["TOTAL"],
-    limit: "25",
-  });
-  return json({ ok: true, source: "google_analytics_4", ...dates, rows: data.rows || [], totals: data.totals || [] }, 200, headers);
+  const dateRanges = [{ startDate: dates.startDate, endDate: dates.endDate }];
+  const aiSourcePattern = "chatgpt|openai|perplexity|gemini|bard|copilot|bingchat|claude|you\\.com|youcom|phind|poe|meta\\.ai|deepseek|grok|x\\.com|mistral";
+  const [data, aiData] = await Promise.all([
+    googleApiJson(endpoint, accessToken, {
+      dateRanges,
+      dimensions: [{ name: "sessionSourceMedium" }],
+      metrics: [{ name: "sessions" }, { name: "totalUsers" }, { name: "screenPageViews" }],
+      metricAggregations: ["TOTAL"],
+      limit: "25",
+    }),
+    googleApiJson(endpoint, accessToken, {
+      dateRanges,
+      dimensions: [{ name: "sessionSourceMedium" }],
+      metrics: [{ name: "sessions" }],
+      dimensionFilter: {
+        filter: {
+          fieldName: "sessionSourceMedium",
+          stringFilter: { matchType: "PARTIAL_REGEXP", value: aiSourcePattern, caseSensitive: false },
+        },
+      },
+      limit: "100",
+    }),
+  ]);
+  return json({ ok: true, source: "google_analytics_4", ...dates, rows: data.rows || [], totals: data.totals || [], aiRows: aiData.rows || [] }, 200, headers);
 }
 
 async function disconnectGoogle(request, env, headers) {
