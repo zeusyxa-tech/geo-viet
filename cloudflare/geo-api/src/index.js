@@ -167,6 +167,18 @@ function validDate(value) {
   const date = new Date(value + "T00:00:00Z");
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
+export function toSearchConsoleDate(value, now = new Date()) {
+  if (validDate(value)) return value;
+  const match = /^(today|yesterday|([0-9]+)daysAgo)$/.exec(value);
+  if (!match) throw new Error("invalid_search_console_date");
+  const offset = match[1] === "today" ? 0 : match[1] === "yesterday" ? 1 : Number(match[2]);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const get = (type) => Number(parts.find(part => part.type === type).value);
+  return new Date(Date.UTC(get("year"), get("month") - 1, get("day") - offset)).toISOString().slice(0, 10);
+}
+
 function reportDates(url) {
   const startDate = url.searchParams.get("startDate") || "28daysAgo";
   const endDate = url.searchParams.get("endDate") || "yesterday";
@@ -203,11 +215,16 @@ async function googleDataRoute(request, env, headers, kind) {
     const accessToken = await getGoogleAccessToken(env, userId);
     const endpoint = "https://www.googleapis.com/webmasters/v3/sites/" +
       encodeURIComponent(siteUrl) + "/searchAnalytics/query";
+    // Search Console requires absolute YYYY-MM-DD dates; unlike GA4 it does not accept
+    // relative values such as 28daysAgo or yesterday.
+    const searchDates = {
+      startDate: toSearchConsoleDate(dates.startDate),
+      endDate: toSearchConsoleDate(dates.endDate),
+    };
     const data = await googleApiJson(endpoint, accessToken, {
-      startDate: dates.startDate, endDate: dates.endDate,
-      dimensions: ["query"], rowLimit: 25, type: "web",
+      ...searchDates, dimensions: ["query"], rowLimit: 25, type: "web",
     });
-    return json({ ok: true, source: "google_search_console", ...dates, rows: data.rows || [] }, 200, headers);
+    return json({ ok: true, source: "google_search_console", ...searchDates, rows: data.rows || [] }, 200, headers);
   }
   const propertyId = url.searchParams.get("propertyId") || "";
   if (!/^[0-9]{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
