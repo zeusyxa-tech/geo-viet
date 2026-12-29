@@ -111,8 +111,8 @@
     panel.className = 'dash-panel';
     panel.id = 'googleConnection';
     panel.innerHTML = isEnglish
-      ? '<h2>Google data connection</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Checking Google session…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Connect Google account</a><p class="dash-small">The session is kept in this tab and survives page reloads. It is cleared when the tab session ends or the server session expires.</p>'
-      : '<h2>Kết nối dữ liệu Google</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Đang kiểm tra phiên Google…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Kết nối tài khoản Google</a><p class="dash-small">Phiên đăng nhập được giữ trong tab và vẫn tồn tại khi F5. Phiên sẽ bị xóa khi đóng phiên tab hoặc khi phiên phía máy chủ hết hạn.</p>';
+      ? '<h2>Google data connection</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Checking Google session…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Connect Google account</a><button class="btn btn-secondary" id="googleDisconnect" type="button" hidden>Disconnect Google</button><p class="dash-small">The session is kept in this tab and survives page reloads. It is cleared when the tab session ends or the server session expires.</p>'
+      : '<h2>Kết nối dữ liệu Google</h2><p id="googleAuthStatus" class="muted" aria-live="polite">Đang kiểm tra phiên Google…</p><a class="btn btn-primary" id="googleConnect" href="' + API_BASE + '/auth/google/start">Kết nối tài khoản Google</a><button class="btn btn-secondary" id="googleDisconnect" type="button" hidden>Ngắt kết nối Google</button><p class="dash-small">Phiên đăng nhập được giữ trong tab và vẫn tồn tại khi F5. Phiên sẽ bị xóa khi đóng phiên tab hoặc khi phiên phía máy chủ hết hạn.</p>';
     const dashboard = document.querySelector('.dashboard');
     dashboard.insertBefore(panel, dashboard.children[1] || null);
     return panel;
@@ -121,6 +121,31 @@
   const authPanel = setupAuthPanel();
   const authStatus = $('googleAuthStatus');
   const connectLink = $('googleConnect');
+  const disconnectButton = $('googleDisconnect');
+  disconnectButton.addEventListener('click', async () => {
+    if (!sessionToken) return;
+    disconnectButton.disabled = true;
+    authStatus.textContent = isEnglish ? 'Disconnecting Google…' : 'Đang ngắt kết nối Google…';
+    try {
+      const response = await fetch(API_BASE + '/auth/disconnect', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + sessionToken }, cache: 'no-store'
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'disconnect_failed');
+      sessionToken = null;
+      try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
+      setAuthStatus(isEnglish ? 'Google disconnected.' : 'Đã ngắt kết nối Google.');
+      if (!result.revoked) authStatus.textContent += isEnglish
+        ? ' Local credentials were deleted; Google revocation could not be confirmed.'
+        : ' Đã xóa thông tin đăng nhập cục bộ; chưa xác nhận được việc thu hồi tại Google.';
+      ['ga4Sessions','ga4Users','ga4Views','ga4AiSessions','gscClicks','gscImpressions','gscCtr','gscPosition'].forEach(id => {
+        const node = $(id); if (node) node.textContent = '—';
+      });
+      const table = $('ga4SourceTable'); if (table) table.textContent = '';
+    } catch (error) {
+      authStatus.textContent = (isEnglish ? 'Could not disconnect: ' : 'Không thể ngắt kết nối: ') + error.message;
+    } finally { disconnectButton.disabled = false; }
+  });
   function setupGoogleReportsPanel() {
     const panel = document.createElement('section');
     panel.className = 'dash-panel';
@@ -198,15 +223,10 @@
     } else errors.push(requests[0].status === 'fulfilled' ? 'GA4: HTTP ' + requests[0].value.status : 'GA4: network error');
     if (requests[1].status === 'fulfilled' && requests[1].value.ok) {
       const data = await requests[1].value.json();
-      const totals = (data.rows || []).reduce((sum, row) => {
-        sum.clicks += number(row.clicks);
-        sum.impressions += number(row.impressions);
-        sum.position += number(row.position) * number(row.impressions);
-        return sum;
-      }, { clicks: 0, impressions: 0, position: 0 });
+      const totals = data.totals || { clicks: 0, impressions: 0, position: 0, ctr: 0 };
       $('gscClicks').textContent = format(totals.clicks);
       $('gscImpressions').textContent = format(totals.impressions);
-      $('gscCtr').textContent = totals.impressions ? (totals.clicks / totals.impressions * 100).toFixed(2) + '%' : '0%';
+      $('gscCtr').textContent = number(totals.ctr) ? (number(totals.ctr) * 100).toFixed(2) + '%' : '0%';
       $('gscPosition').textContent = totals.impressions ? (totals.position / totals.impressions).toFixed(1) : '—';
     } else errors.push(requests[1].status === 'fulfilled' ? 'Search Console: HTTP ' + requests[1].value.status : 'Search Console: network error');
     status.textContent = errors.length
@@ -222,6 +242,7 @@
       ? (isEnglish ? 'Reconnect Google account' : 'Kết nối lại tài khoản Google')
       : (isEnglish ? 'Connect Google account' : 'Kết nối tài khoản Google');
     authPanel.dataset.connected = connected ? 'true' : 'false';
+    disconnectButton.hidden = !connected;
   }
 
   async function verifySession(token) {

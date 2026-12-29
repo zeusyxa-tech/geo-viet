@@ -9,6 +9,15 @@ const SCOPES = [
   "https://www.googleapis.com/auth/analytics.readonly",
 ];
 const FRONTEND_CALLBACK = "https://zeusyxa-tech.github.io/geo-viet/growth-dashboard.html";
+const GOOGLE_REVOKE = "https://oauth2.googleapis.com/revoke";
+
+export function isAllowedGoogleProfile(profile, allowlist = "") {
+  const entries = String(allowlist || "").split(",").map(value => value.trim()).filter(Boolean);
+  if (!entries.length || !profile?.sub) return false;
+  if (entries.includes(profile.sub)) return true;
+  const email = String(profile.email || "").trim().toLowerCase();
+  return profile.email_verified === true && Boolean(email) && entries.some(value => value.includes("@") && value.toLowerCase() === email);
+}
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -74,7 +83,7 @@ async function authenticate(request, env) {
   return row?.user_id || null;
 }
 async function startGoogleOAuth(env) {
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_REDIRECT_URI || !env.TOKEN_ENCRYPTION_KEY) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_REDIRECT_URI || !env.TOKEN_ENCRYPTION_KEY || !env.ALLOWED_USERS) {
     return json({ error: "oauth_not_configured" }, 503);
   }
   const state = randomToken();
@@ -124,6 +133,10 @@ async function googleCallback(request, env) {
   if (!profileResponse.ok) return json({ error: "google_profile_fetch_failed" }, 502);
   const profile = await profileResponse.json();
   if (!profile.sub) return json({ error: "google_account_id_missing" }, 502);
+  if (!isAllowedGoogleProfile(profile, env.ALLOWED_USERS)) {
+    try { await fetch(GOOGLE_REVOKE, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: tokens.refresh_token || tokens.access_token }) }); } catch { /* Best-effort revocation; never persist an unapproved account. */ }
+    return json({ error: "google_account_not_allowed" }, 403);
+  }
   const now2 = Math.floor(Date.now() / 1000);
   await env.DB.prepare(`INSERT INTO google_connections (id, user_id, refresh_token_ciphertext, token_key_version, scopes, connected_at, updated_at)
     VALUES (?, ?, ?, 'v1', ?, ?, ?)
@@ -221,10 +234,12 @@ async function googleDataRoute(request, env, headers, kind) {
       startDate: toSearchConsoleDate(dates.startDate),
       endDate: toSearchConsoleDate(dates.endDate),
     };
-    const data = await googleApiJson(endpoint, accessToken, {
-      ...searchDates, dimensions: ["query"], rowLimit: 25, type: "web",
-    });
-    return json({ ok: true, source: "google_search_console", ...searchDates, rows: data.rows || [] }, 200, headers);
+    const [aggregateData, queryData] = await Promise.all([
+      googleApiJson(endpoint, accessToken, { ...searchDates, type: "web" }),
+      googleApiJson(endpoint, accessToken, { ...searchDates, dimensions: ["query"], rowLimit: 25, type: "web" }),
+    ]);
+    const aggregate = (aggregateData.rows || [])[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
+    return json({ ok: true, source: "google_search_console", ...searchDates, totals: aggregate, rows: queryData.rows || [] }, 200, headers);
   }
   const propertyId = url.searchParams.get("propertyId") || "";
   if (!/^[0-9]{4,20}$/.test(propertyId)) return json({ error: "invalid_property_id" }, 400, headers);
@@ -235,9 +250,28 @@ async function googleDataRoute(request, env, headers, kind) {
     dateRanges: [{ startDate: dates.startDate, endDate: dates.endDate }],
     dimensions: [{ name: "sessionSourceMedium" }],
     metrics: [{ name: "sessions" }, { name: "totalUsers" }, { name: "screenPageViews" }],
+    metricAggregations: ["TOTAL"],
     limit: "25",
   });
   return json({ ok: true, source: "google_analytics_4", ...dates, rows: data.rows || [], totals: data.totals || [] }, 200, headers);
+}
+
+async function disconnectGoogle(request, env, headers) {
+  const userId = await authenticate(request, env);
+  if (!userId) return json({ error: "unauthorized" }, 401, headers);
+  const connection = await env.DB.prepare("SELECT refresh_token_ciphertext FROM google_connections WHERE user_id = ?").bind(userId).first();
+  let revoked = false;
+  if (connection?.refresh_token_ciphertext) {
+    try {
+      const refreshToken = await decrypt(connection.refresh_token_ciphertext, env);
+      const response = await fetch(GOOGLE_REVOKE, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: refreshToken }) });
+      revoked = response.ok;
+    } catch { /* Local deletion must proceed even if Google revocation is unavailable. */ }
+  }
+  await env.DB.prepare("DELETE FROM google_connections WHERE user_id = ?").bind(userId).run();
+  await env.DB.prepare("DELETE FROM api_sessions WHERE user_id = ?").bind(userId).run();
+  await env.DB.prepare("DELETE FROM oauth_exchange_codes WHERE user_id = ?").bind(userId).run();
+  return json({ ok: true, revoked }, 200, headers);
 }
 
 async function exchangeOAuthCode(request, env, headers) {
@@ -246,10 +280,9 @@ async function exchangeOAuthCode(request, env, headers) {
   if (typeof body.code !== "string" || body.code.length < 40 || body.code.length > 200) return json({ error: "invalid_exchange_code" }, 400, headers);
   const hash = await sha256(body.code);
   const now = Math.floor(Date.now() / 1000);
-  const row = await env.DB.prepare("SELECT user_id FROM oauth_exchange_codes WHERE code_hash = ? AND expires_at > ?")
+  const row = await env.DB.prepare("DELETE FROM oauth_exchange_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id")
     .bind(hash, now).first();
   if (!row) return json({ error: "exchange_code_invalid_or_expired" }, 400, headers);
-  await env.DB.prepare("DELETE FROM oauth_exchange_codes WHERE code_hash = ?").bind(hash).run();
   const session = await saveSession(env.DB, row.user_id);
   return json({ ok: true, session_token: session, expires_in: 3600 }, 200, headers);
 }
@@ -276,7 +309,8 @@ export default {
         if (!env.GOOGLE_CLIENT_SECRET) return json({ error: "oauth_not_configured" }, 503, headers);
         return await googleCallback(request, env);
       }
-      if (url.pathname === "/auth/google/exchange" && request.method === "POST") return exchangeOAuthCode(request, env, headers);
+      if (url.pathname === "/auth/google/exchange" && request.method === "POST") return await exchangeOAuthCode(request, env, headers);
+      if (url.pathname === "/auth/disconnect" && request.method === "POST") return await disconnectGoogle(request, env, headers);
       if (url.pathname === "/api/gsc/performance" && request.method === "GET") return await googleDataRoute(request, env, headers, "gsc");
       if (url.pathname === "/api/ga4/report" && request.method === "GET") return await googleDataRoute(request, env, headers, "ga4");
       if (url.pathname === "/auth/session" && request.method === "GET") {
