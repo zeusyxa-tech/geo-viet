@@ -38,6 +38,21 @@ if (!htmlFiles.length) {
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const name = rel(file);
+  const escapedNewline = String.fromCharCode(92) + "n";
+  const headMarkup = (html.match(/<head\b[\s\S]*?<\/head>/i) || [""])[0];
+  const navMarkup = [...html.matchAll(/<nav\b[\s\S]*?<\/nav>/gi)].map(match => match[0]).join("\n");
+  if ((headMarkup + navMarkup).includes(escapedNewline)) fail(file, "Literal backslash-n sequence found in HTML head/navigation; use actual line breaks.");
+
+  if (name === "index.html") {
+    const quickAnswerStart = html.indexOf("<h2>Quick answer</h2>");
+    if (quickAnswerStart >= 0) {
+      const quickAnswerEnd = html.indexOf("</aside>", quickAnswerStart);
+      const quickAnswerHtml = html.slice(quickAnswerStart, quickAnswerEnd < 0 ? undefined : quickAnswerEnd);
+      if (quickAnswerHtml.includes("<p") && !quickAnswerHtml.includes("</p>")) {
+        fail(file, "Quick answer paragraph is missing its closing </p> tag.");
+      }
+    }
+  }
 
   if (name !== "404.html") {
     const ga4ConfigCount = [...html.matchAll(/gtag\(\s*["']config["']\s*,\s*["']G-KJ9N4F729R["']\s*\)/g)].length;
@@ -69,7 +84,7 @@ for (const file of htmlFiles) {
   }
 }
 
-const mustExist = ["favicon.svg", "logo.svg", "og-image.png", "sitemap.xml", "robots.txt", "llms.txt"];
+const mustExist = ["favicon.svg", "logo.svg", "og-image.png", "sitemap.xml", "robots.txt", "llms.txt", "privacy.html", "en/privacy.html"];
 for (const item of mustExist) if (!fs.existsSync(path.join(ROOT, item))) errors.push({ file: item, message: "Required site asset/file is missing." });
 
 const report = {
