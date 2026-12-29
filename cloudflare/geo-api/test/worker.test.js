@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker, { fromB64 } from "../src/index.js";
+import worker, { fromB64, toSearchConsoleDate } from "../src/index.js";
 
 const env = {
   DB: {
@@ -86,4 +86,13 @@ test("protects Google Analytics 4 report endpoint", async () => {
   }), env);
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { error: "unauthorized" });
+});
+
+
+test("converts relative dates to Search Console Pacific calendar dates", () => {
+  const now = new Date("2026-12-29T12:00:00.000Z");
+  assert.equal(toSearchConsoleDate("today", now), "2026-12-29");
+  assert.equal(toSearchConsoleDate("yesterday", now), "2026-12-28");
+  assert.equal(toSearchConsoleDate("28daysAgo", now), "2026-12-01");
+  assert.equal(toSearchConsoleDate("2026-12-15", now), "2026-12-15");
 });
