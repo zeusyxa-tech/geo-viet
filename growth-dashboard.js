@@ -121,6 +121,61 @@
   const authPanel = setupAuthPanel();
   const authStatus = $('googleAuthStatus');
   const connectLink = $('googleConnect');
+  function setupGoogleReportsPanel() {
+    const panel = document.createElement('section');
+    panel.className = 'dash-panel';
+    panel.id = 'googleReports';
+    panel.innerHTML = isEnglish
+      ? '<h2>Live Google reports</h2><p id="googleReportsStatus" class="muted">Connect Google to load reports.</p><div class="dash-grid"><div><div class="dash-label">GA4 sessions · 28 days</div><div class="dash-value" id="ga4Sessions">—</div></div><div><div class="dash-label">GA4 users</div><div class="dash-value" id="ga4Users">—</div></div><div><div class="dash-label">GA4 page views</div><div class="dash-value" id="ga4Views">—</div></div><div><div class="dash-label">GSC clicks</div><div class="dash-value" id="gscClicks">—</div></div><div><div class="dash-label">GSC impressions</div><div class="dash-value" id="gscImpressions">—</div></div><div><div class="dash-label">GSC average CTR</div><div class="dash-value" id="gscCtr">—</div></div><div><div class="dash-label">GSC average position</div><div class="dash-value" id="gscPosition">—</div></div></div><div class="dash-actions" style="margin-top:14px"><button class="btn btn-primary" id="refreshGoogleReports" type="button">Refresh Google reports</button></div><p class="dash-small">GA4 Property: 571854392 · Search Console property: https://zeusyxa-tech.github.io/geo-viet/ · Last 28 days, excluding today.</p>'
+      : '<h2>Báo cáo Google trực tiếp</h2><p id="googleReportsStatus" class="muted">Hãy kết nối Google để tải báo cáo.</p><div class="dash-grid"><div><div class="dash-label">GA4 sessions · 28 ngày</div><div class="dash-value" id="ga4Sessions">—</div></div><div><div class="dash-label">GA4 người dùng</div><div class="dash-value" id="ga4Users">—</div></div><div><div class="dash-label">GA4 lượt xem trang</div><div class="dash-value" id="ga4Views">—</div></div><div><div class="dash-label">GSC lượt nhấp</div><div class="dash-value" id="gscClicks">—</div></div><div><div class="dash-label">GSC lượt hiển thị</div><div class="dash-value" id="gscImpressions">—</div></div><div><div class="dash-label">GSC CTR trung bình</div><div class="dash-value" id="gscCtr">—</div></div><div><div class="dash-label">GSC vị trí trung bình</div><div class="dash-value" id="gscPosition">—</div></div></div><div class="dash-actions" style="margin-top:14px"><button class="btn btn-primary" id="refreshGoogleReports" type="button">Làm mới báo cáo Google</button></div><p class="dash-small">GA4 Property: 571854392 · Search Console: https://zeusyxa-tech.github.io/geo-viet/ · 28 ngày gần nhất, không tính hôm nay.</p>';
+    authPanel.insertAdjacentElement('afterend', panel);
+    $('refreshGoogleReports').addEventListener('click', loadGoogleReports);
+  }
+
+  async function loadGoogleReports() {
+    const status = $('googleReportsStatus');
+    if (!sessionToken) {
+      status.textContent = isEnglish ? 'Connect Google first to view private reports.' : 'Hãy kết nối Google trước để xem báo cáo riêng tư.';
+      return;
+    }
+    status.textContent = isEnglish ? 'Loading GA4 and Search Console…' : 'Đang tải dữ liệu GA4 và Search Console…';
+    const headers = { Authorization: 'Bearer ' + sessionToken };
+    const requests = await Promise.allSettled([
+      fetch(API_BASE + '/api/ga4/report?propertyId=571854392&startDate=28daysAgo&endDate=yesterday', { headers, cache: 'no-store' }),
+      fetch(API_BASE + '/api/gsc/performance?siteUrl=' + encodeURIComponent('https://zeusyxa-tech.github.io/geo-viet/') + '&startDate=28daysAgo&endDate=yesterday', { headers, cache: 'no-store' })
+    ]);
+    const errors = [];
+    if (requests[0].status === 'fulfilled' && requests[0].value.ok) {
+      const data = await requests[0].value.json();
+      const totals = data.totals && data.totals[0] && data.totals[0].metricValues;
+      const values = totals || (data.rows || []).reduce((sum, row) => {
+        (row.metricValues || []).forEach((metric, i) => sum[i] = (sum[i] || 0) + number(metric.value));
+        return sum;
+      }, []);
+      const val = i => number(values[i] && values[i].value !== undefined ? values[i].value : values[i]);
+      $('ga4Sessions').textContent = format(val(0));
+      $('ga4Users').textContent = format(val(1));
+      $('ga4Views').textContent = format(val(2));
+    } else errors.push(requests[0].status === 'fulfilled' ? 'GA4: HTTP ' + requests[0].value.status : 'GA4: network error');
+    if (requests[1].status === 'fulfilled' && requests[1].value.ok) {
+      const data = await requests[1].value.json();
+      const totals = (data.rows || []).reduce((sum, row) => {
+        sum.clicks += number(row.clicks);
+        sum.impressions += number(row.impressions);
+        sum.position += number(row.position) * number(row.impressions);
+        return sum;
+      }, { clicks: 0, impressions: 0, position: 0 });
+      $('gscClicks').textContent = format(totals.clicks);
+      $('gscImpressions').textContent = format(totals.impressions);
+      $('gscCtr').textContent = totals.impressions ? (totals.clicks / totals.impressions * 100).toFixed(2) + '%' : '0%';
+      $('gscPosition').textContent = totals.impressions ? (totals.position / totals.impressions).toFixed(1) : '—';
+    } else errors.push(requests[1].status === 'fulfilled' ? 'Search Console: HTTP ' + requests[1].value.status : 'Search Console: network error');
+    status.textContent = errors.length
+      ? (isEnglish ? 'Some reports could not load: ' : 'Một số báo cáo chưa tải được: ') + errors.join(' · ')
+      : (isEnglish ? 'Live Google data loaded successfully.' : 'Đã tải dữ liệu Google thực tế thành công.');
+  }
+  setupGoogleReportsPanel();
+
 
   function setAuthStatus(message, connected = false) {
     authStatus.textContent = message;
@@ -154,7 +209,7 @@
       await verifySession(sessionToken);
       setAuthStatus(isEnglish
         ? 'Google account connected. The session was restored in this tab.'
-        : 'Đã khôi phục kết nối Google thành công trong tab này.', true);
+        : 'Đã khôi phục kết nối Google thành công trong tab này.', true);\n      loadGoogleReports();
     } catch {
       sessionToken = null;
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
@@ -190,7 +245,7 @@
       try { sessionStorage.setItem(AUTH_SESSION_KEY, sessionToken); } catch { /* Keep the in-memory session if storage is unavailable. */ }
       setAuthStatus(isEnglish
         ? 'Google account connected. The session is active in this tab.'
-        : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);
+        : 'Đã kết nối Google thành công. Phiên đăng nhập đang hoạt động trong tab này.', true);\n      loadGoogleReports();
     } catch (error) {
       sessionToken = null;
       try { sessionStorage.removeItem(AUTH_SESSION_KEY); } catch { /* Ignore storage errors. */ }
