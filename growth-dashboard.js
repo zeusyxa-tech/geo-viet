@@ -142,7 +142,7 @@
       ['Gemini', /gemini|bard/], ['Copilot', /copilot|bingchat/],
       ['Claude', /claude/], ['You.com', /you\.com|youcom/],
       ['Phind', /phind/], ['Poe', /poe\.com|poe/],
-      ['Meta AI', /meta\.ai|facebook/], ['DeepSeek', /deepseek/],
+      ['Meta AI', /meta\.ai/], ['DeepSeek', /deepseek/],
       ['Grok', /grok|x\.com/], ['Mistral', /mistral/]
     ];
     const match = platforms.find(([, pattern]) => pattern.test(value));
@@ -160,8 +160,8 @@
     const visible = rows.slice(0, 20);
     const heading = isEnglish ? 'Top GA4 traffic sources (source / medium)' : 'Top nguồn truy cập GA4 (source / medium)';
     const note = isEnglish
-      ? 'AI referrals are sessions attributed by GA4 to recognizable AI source names. This does not measure AI citations, untagged visits, or every visit influenced by an AI answer.'
-      : 'AI referral là phiên được GA4 gán cho tên nguồn AI nhận diện được. Chỉ số này không đo citation, lượt truy cập không có referrer hoặc mọi lượt truy cập chịu ảnh hưởng từ câu trả lời AI.';
+      ? 'AI referrals are sessions attributed by GA4 to recognizable AI source names within the top 25 GA4 source / medium rows. This does not measure AI citations, untagged visits, or every visit influenced by an AI answer.'
+      : 'AI referral là phiên được GA4 gán cho tên nguồn AI nhận diện được trong 25 dòng source / medium hàng đầu GA4. Chỉ số này không đo citation, lượt truy cập không có referrer hoặc mọi lượt truy cập chịu ảnh hưởng từ câu trả lời AI.';
     const empty = isEnglish ? 'No source / medium rows returned for this period.' : 'GA4 chưa trả về dòng source / medium nào trong khoảng thời gian này.';
     table.innerHTML = '<h3>' + heading + '</h3><p class="dash-small">' + note + '</p>' + (visible.length
       ? '<div style="overflow-x:auto"><table class="dash-table"><thead><tr><th>' + (isEnglish ? 'Source / medium' : 'Nguồn / medium') + '</th><th>' + (isEnglish ? 'Sessions' : 'Sessions') + '</th><th>' + (isEnglish ? 'Classification' : 'Phân loại') + '</th></tr></thead><tbody>' +
